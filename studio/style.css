@@ -39,3 +39,7 @@ label input[type=checkbox]{width:auto;accent-color:var(--morning)}
 #aiBox textarea{width:100%;padding:10px;background:#101829;color:#e8eff9;border:1px solid #48617c;border-radius:6px;font:13px/1.5 monospace;resize:vertical}
 #aiBox .bar{min-height:48px}
 #aiInfo{overflow-wrap:anywhere;color:#f6bf80}
+.repo-link{display:inline-flex;align-items:center;gap:4px;padding:8px;color:#c4d5e6;font-weight:600;text-decoration:none;white-space:nowrap;border-radius:5px}
+.repo-link span,.repo-link:hover{color:var(--morning)}
+.repo-link:focus-visible{outline:2px solid var(--morning);outline-offset:2px}
+@media(max-width:1020px){header small{display:none}.repo-link{padding:6px;font-size:12px}}
