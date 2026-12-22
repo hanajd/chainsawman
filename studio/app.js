@@ -15,6 +15,92 @@ function shot(mode='panel',a='pair',b='face',frames=48,fx=[]){
  return {mode,a,b,frames,fx,ink:colors[0][0],paper:colors[0][1],accent:colors[0][2],zoom:100,endZoom:100,x:0,y:0,split:50,brightness:0,contrast:100,mask:'none',threshold:225,feather:1,trim:0,strokes:[],raw:false,day:true,ref:8,caption:true}
 }
 function effect(name){return {name,start:0,end:100,x:50,y:50,size:160,text:'朝と夜',color:'#be1537',vertical:false,reveal:false,amount:60}}
+// Layouts change composition, leaving authored text and timing intact.
+const blackInk='#171523',ivory='#fff7e7',redInk='#ba1233',blueInk='#24476a'
+const textLayouts=[
+ ['横排字幕','下沿白字',50,92,52,'shadow'],['横排字幕','下沿墨条',50,91,58,'bar'],
+ ['横排字幕','上沿白签',50,10,62,'paper'],['横排字幕','左下朱签',21,87,70,'red'],
+ ['横排字幕','右下青签',79,87,70,'blue'],['横排字幕','居中宽字距',50,50,98,'spaced'],
+ ['横排字幕','双行居中',50,76,80,'double'],['横排字幕','上下错行',50,50,94,'stagger'],
+ ['竖排歌词','右侧竖排',89,50,89,'shadow',1],['竖排歌词','左侧竖排',11,50,89,'shadow',1],
+ ['竖排歌词','中央白笺',50,50,116,'paper',1],['竖排歌词','右侧朱笺',90,50,95,'red',1],
+ ['竖排歌词','左侧青笺',10,50,95,'blue',1],['竖排歌词','双列右起',78,50,102,'double',1],
+ ['竖排歌词','三列错落',50,50,120,'triple',1],['竖排歌词','双列高低',22,50,102,'stagger',1],
+ ['大字演出','正中朱字',50,50,350,'plain'],['大字演出','白字墨边',50,50,280,'outline'],
+ ['大字演出','朱色空心',50,50,370,'hollow'],['大字演出','逐字方印',50,50,172,'tiles'],
+ ['大字演出','竖列方印',80,50,165,'tiles',1],['大字演出','对角阶梯',50,50,174,'steps'],
+ ['大字演出','朱蓝套印',50,50,228,'offset'],['大字演出','双线夹题',50,50,120,'rules']
+]
+const pairLayouts=[
+ ['下角双印',16,85,84,85,147],['上角双印',16,15,84,15,147],
+ ['左上右下',16,15,84,85,154],['左下右上',16,85,84,15,154],
+ ['中缝对印',86,50,14,50,152],['两翼竖签',13,50,87,50,118,1],
+ ['下沿居中',50,89,50,89,88],['左右空心',50,50,50,50,360,0,'hollow'],
+ ['左右题字',50,77,50,77,165,0,'outline'],['内侧竖排',86,50,14,50,110,1,'shadow']
+]
+function presetPicker(host,title,items,selected,apply){
+ const row=make('label',title),picker=make('select')
+ picker.append(make('option','选择排版'))
+ let group
+ for(const item of items){
+  if(!group||group.label!==item[0]){
+   group=make('optgroup');group.label=item[0];picker.append(group)
+  }
+  const opt=make('option',item[1]);opt.selected=item[1]===selected;group.append(opt)
+ }
+ picker.onchange=()=>{
+  const item=items.find(a=>a[1]===picker.value)
+  if(item){apply(item);update()}
+ }
+ row.append(picker);host.append(row)
+}
+function applyLayout(f,[,layout,x,y,size,style,vertical]){
+ Object.assign(f,{layout,x,y,size,style,vertical:!!vertical,badge:['paper','red','blue','bar'].includes(style),
+  color:style==='paper'?blackInk:['hollow','plain'].includes(style)?redInk:ivory,
+  bg:({paper:ivory,red:redInk,blue:blueInk,bar:blackInk})[style]||redInk})
+}
+function drawLayout(g,f,t,s){
+ const letters=Array.from(f.text),style=f.style,v=f.vertical
+ const lines=Math.min(letters.length,style==='triple'?3:['double','stagger'].includes(style)?2:1)
+ const shown=f.reveal?Math.ceil(t*letters.length):letters.length
+ const gap=style==='tiles'?1.34:style==='spaced'?1.68:v?1.15:1.04
+ let cells=[],i=0
+ for(let j=0;j<lines;j++){
+  const count=Math.ceil((letters.length-i)/(lines-j))
+  for(let r=0;r<count;r++,i++){
+   const a=(r-(count-1)/2)*gap+(['triple','stagger'].includes(style)?(j-(lines-1)/2)*.84:0)
+   const b=(j-(lines-1)/2)*1.55+(style==='steps'?a*.56:0)
+   cells.push({x:v?-b:a,y:v?a:b,c:letters[i]})
+  }
+ }
+ const split=s.split*19.2,base=f.side==='right'?split:0
+ const width=f.side?(f.side==='left'?split:1920-split):1920
+ const bounds=k=>{let a=cells.map(p=>p[k]);return [Math.min(...a),Math.max(...a)]}
+ const [l,r]=bounds('x'),[u,d]=bounds('y'),w=r-l+1.48,h=d-u+(style==='rules'?1.95:1.48)
+ const n=Math.min(f.size,(width-32)/w,1024/h)
+ const x=Math.max(16+n*w/2,Math.min(width-16-n*w/2,width*f.x/100))
+ const y=Math.max(28+n*h/2,Math.min(1052-n*h/2,10.8*f.y))
+ g.save();g.translate(base+x,y);g.textAlign='center';g.textBaseline='middle'
+ g.font=n+'px "Hiragino Mincho ProN","Songti SC","Noto Serif CJK JP",serif'
+ g.lineJoin='round';g.fillStyle=f.bg||blackInk
+ if(f.badge)g.fillRect(-w*n/2,-h*n/2,w*n,h*n)
+ if(style==='rules'){
+  g.fillStyle=f.color
+  for(const sign of [-1,1])g.fillRect(-w*n/2,sign*n*h*.43,w*n,Math.max(2,n*.023))
+ }
+ cells.slice(0,shown).forEach(({x,y,c},i)=>{
+  const px=(x-(l+r)/2)*n,py=(y-(u+d)/2)*n
+  if(style==='tiles'){g.fillStyle=i%2?blueInk:redInk;g.fillRect(px-n*.61,py-n*.61,n*1.22,n*1.22)}
+  if(style==='offset'){g.fillStyle=redInk;g.fillText(c,px+n*.048,py);g.fillStyle=blueInk;g.fillText(c,px-n*.048,py)}
+  if(!f.badge&&!['tiles','plain','offset'].includes(style)){
+   g.lineWidth=n*(style==='outline'?.085:style==='hollow'?.016:.048)
+   g.strokeStyle=style==='hollow'?f.color:blackInk;g.strokeText(c,px,py)
+  }
+  if(style!=='hollow'){g.fillStyle=f.color;g.fillText(c,px,py)}
+ })
+ g.restore()
+}
+
 function nameplate(side,text){
  return {...effect('text'),side,x:side==='left'?16:84,y:85,text,size:147,color:'#fff8ee',
   badge:true,bg:side==='left'?'#ba1233':'#365775',hidden:false}
@@ -41,6 +127,11 @@ function splitControls(s){
  })
  if(pair.every(Boolean)){
   const [l,r]=pair
+  presetPicker(group,'双字排版',pairLayouts.map(a=>['分屏字印',...a]),s.pairLayout,([,name,lx,ly,rx,ry,size,vertical,style])=>{
+   s.pairLayout=name
+   for(const f of pair)Object.assign(f,{x:f===l?lx:rx,y:f===l?ly:ry,size,vertical:!!vertical,style:style||'',badge:!style,hidden:false,color:style==='hollow'?f.bg:ivory})
+   settings()
+  })
   group.append(button('互换字印',()=>{
    for(const key of ['text','bg','color','vertical','badge','size','reveal','start','end'])[l[key],r[key]]=[r[key],l[key]]
    settings();update()
@@ -172,6 +263,7 @@ function cover(g,a,k,s,t,x=0,y=0,w=1920,h=1080,fit=false){
 }
 function label(g,fx,t,s){
  if(!fx.text.trim()||fx.hidden||(fx.side&&s.mode!=='split'))return
+ if(fx.style)return drawLayout(g,fx,t,s)
  const letters=Array.from(fx.text),count=fx.reveal?Math.ceil(t*letters.length):letters.length
  const split=s.split*19.2,left=fx.side==='right'?split:0
  const width=fx.side?(fx.side==='left'?split:1920-split):1920
@@ -398,6 +490,12 @@ function settings(){
   if(editable){control($('edge'),o,'trim','收边',0,8);control($('edge'),o,'feather','羽化',0,8)}
   $('edge').oninput=()=>{if(['before','final'].includes($('proof').value)){$('proof').value='check';preview()}}
  }
+ $('quickText').replaceChildren()
+ presetPicker($('quickText'),'新建文字',textLayouts,'',item=>{
+  const f=effect('text');applyLayout(f,item);s.fx.push(f);settings()
+  const last=$('fx').lastChild
+  last.querySelector('input[type=text]').select();last.scrollIntoView({block:'nearest'})
+ })
  $('fx').replaceChildren()
  s.fx.forEach((f,i)=>{
   if(f.side&&s.mode!=='split')return
@@ -409,7 +507,11 @@ function settings(){
   }
   block.append(bar)
   const ctrl=(...v)=>control(block,f,...v)
-  if(f.name==='text'){if(!f.side)ctrl('text','文字',0,0,'text');for(let [k,l] of [['vertical','竖排'],['reveal','逐字'],['badge','字印']])ctrl(k,l,0,0,'checkbox')}
+  if(f.name==='text'){if(!f.side){
+   ctrl('text','文字',0,0,'text')
+   presetPicker(block,'文字排版',textLayouts,f.layout,item=>{applyLayout(f,item);settings()})
+   if(f.bg)ctrl('bg','字印底色',0,0,'color')
+  }for(let [k,l] of [['vertical','竖排'],['reveal','逐字'],['badge','字印']])ctrl(k,l,0,0,'checkbox')}
   if(['sand','text','halo','eyes'].includes(f.name)){ctrl('x','水平');ctrl('y','垂直');if(f.name!=='eyes')ctrl('color','颜色',0,0,'color')}
   if(['text','halo','eyes'].includes(f.name))ctrl('size',f.name==='halo'?'半径 × ½':'字号',18,500)
   if(['noise','eyes'].includes(f.name))ctrl('amount',f.name==='noise'?'强度':'眼距')

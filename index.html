@@ -26,7 +26,7 @@
 <label>方式<select id="mask"><option value="none">保留原图</option><option value="auto">原图透明度 / 内置蒙版</option><option value="white">去除边缘白底</option><option value="black">去除边缘黑底</option></select></label><label>画布预览<select id="proof"><option value="final">合成画面</option><option value="check">透明棋盘</option><option value="alpha">黑白蒙版</option><option value="before">原始素材</option></select></label>
 <p id="maskInfo"></p><div id="edge"></div>
 <button id="brush">手工修蒙版</button> <button id="cutout">透明 PNG</button></details>
-<details open><summary>叠加效果</summary><div id="fx"></div><div class="pair"><select id="effect" aria-label="选择效果"></select><button id="plus">＋ 添加</button></div></details>
+<details open><summary>叠加效果</summary><div id="quickText"></div><div id="fx"></div><div class="pair"><select id="effect" aria-label="选择效果"></select><button id="plus">＋ 添加</button></div></details>
 </div></aside></main>
 <input hidden type="file" id="files" webkitdirectory multiple><input hidden type="file" id="images" multiple accept="image/png,image/jpeg,image/webp,image/avif,image/gif"><input hidden type="file" id="project" accept=".json">
 <dialog id="manual"><h2>朝与夜　/　开始创作</h2><p>点选下方镜头，选择右侧的素材位置，再点击左侧缩略图。换图后可调整焦点、动画、色调和蒙版。双人分屏在左右素材下方编辑字印。留空可单独隐藏，在叠加效果中调整位置和时段。效果从上至下叠加，起止值为镜头内的百分比。</p>
@@ -38,4 +38,4 @@
 <input type="range" aria-label="笔刷半径" id="radius" min="2" max="90" value="22"><button id="closePath">闭合轮廓</button><button id="undoPaint">撤销</button></div>
 <p id="paintHint"></p><canvas id="paint"></canvas><div class="bar"><button id="resetMask">重置笔迹</button><button id="cancelPaint">取消</button><button id="apply" class="primary">应用</button></div></dialog>
 <dialog id="progress"><h2>导出视频</h2><p id="encoding"></p><progress id="meter"></progress><button id="abort">取消</button></dialog>
-<script src="studio/library.js?v=2"></script><script src="studio/demo.js"></script><script src="studio/video.js"></script><script src="studio/app.js?v=6"></script></html>
+<script src="studio/library.js?v=2"></script><script src="studio/demo.js"></script><script src="studio/video.js"></script><script src="studio/app.js?v=7"></script></html>
