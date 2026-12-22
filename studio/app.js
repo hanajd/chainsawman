@@ -15,9 +15,44 @@ function shot(mode='panel',a='pair',b='face',frames=48,fx=[]){
  return {mode,a,b,frames,fx,ink:colors[0][0],paper:colors[0][1],accent:colors[0][2],zoom:100,endZoom:100,x:0,y:0,split:50,brightness:0,contrast:100,mask:'none',threshold:225,feather:1,trim:0,strokes:[],raw:false,day:true,ref:8,caption:true}
 }
 function effect(name){return {name,start:0,end:100,x:50,y:50,size:160,text:'朝と夜',color:'#be1537',vertical:false,reveal:false,amount:60}}
+function nameplate(side,text){
+ return {...effect('text'),side,x:side==='left'?16:84,y:85,text,size:147,color:'#fff8ee',
+  badge:true,bg:side==='left'?'#ba1233':'#365775',hidden:false}
+}
+function splitControls(s){
+ const group=make('div',undefined,'fx')
+ const pair=['left','right'].map((side,i)=>{
+  let f=s.fx.find(v=>v.side===side)
+  if(!f){
+   const b=button(i?'＋ 右侧字印':'＋ 左侧字印',()=>{
+    s.fx.push(nameplate(side,i?'朝':'夜'));settings();update()
+   })
+   group.append(b)
+  }else{
+   const row=make('label',i?'右字':'左字')
+   const input=make('input'),bg=make('input')
+   input.type='text';input.maxLength=100;input.placeholder='留空隐藏';input.value=f.text
+   bg.type='color';bg.value=f.bg;bg.setAttribute('aria-label',i?'右字底色':'左字底色')
+   input.oninput=()=>{f.text=input.value;update()}
+   bg.oninput=()=>{f.bg=bg.value;update()}
+   row.append(input,bg);group.append(row)
+  }
+  return f
+ })
+ if(pair.every(Boolean)){
+  const [l,r]=pair
+  group.append(button('互换字印',()=>{
+   for(const key of ['text','bg','color','vertical','badge','size','reveal','start','end'])[l[key],r[key]]=[r[key],l[key]]
+   settings();update()
+  }),button(l.hidden&&r.hidden?'显示两字':'隐藏两字',()=>{
+   l.hidden=r.hidden=!(l.hidden&&r.hidden);settings();update()
+  }))
+ }
+ $('motion').append(group)
+}
 function initial(){
  const one=shot('split','direct','face',60)
- one.fx=['夜','朝'].map((text,i)=>({...effect('text'),x:i?92:8,y:85,text,size:147,color:'#fff8ee',badge:true}))
+ one.fx=[nameplate('left','夜'),nameplate('right','朝')]
  const d=shot('door','room');d.paper='#171523';d.ink='#ceb4ab'
  const h=shot('card','pair','face',131,[effect('sand'),{...effect('text'),text:'命の砂時計',vertical:true,x:77,size:126,color:'#fff4df'}]);h.paper='#171523'
  const g=shot('figure','mirror','face',60,[effect('halo')]);g.paper='#101c37';g.ink='#101b35';g.mask='auto'
@@ -75,9 +110,16 @@ function strokeMask(g,s,w,h){
   g.lineTo(line.p.at(-1)[0]*w+.01,line.p.at(-1)[1]*h);g.stroke()
  }g.restore()
 }
+function matteFor(s,right=false){
+ if(!right)return s
+ return s.rightMask??={mask:'none',threshold:225,trim:0,feather:1,strokes:[]}
+}
+function rightSide(s){return s.mode==='split'&&slot===1}
+function currentKey(s){return rightSide(s)?s.b:s.a}
 async function panel(k,s,second=false){
- const mask=second?'none':s.mask,high=second?s.paper:s.mode==='split'?'#ffdfd0':s.mode==='figure'&&s.paper==='#101c37'?'#ffe6bd':s.paper
- let key=JSON.stringify([k,mask,s.threshold,s.trim,s.feather,s.ink,high,s.raw,s.brightness,s.contrast,second?[]:s.strokes])
+ if(second)s={...s,...matteFor(s,true)}
+ const mask=s.mask,high=second?s.paper:s.mode==='split'?'#ffdfd0':s.mode==='figure'&&s.paper==='#101c37'?'#ffe6bd':s.paper
+ let key=JSON.stringify([k,mask,s.threshold,s.trim,s.feather,s.ink,high,s.raw,s.brightness,s.contrast,s.strokes])
  if(processed.has(key))return processed.get(key)
  const im=await imageFor(k),ratio=Math.min(1,2400/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*ratio)),h=Math.max(1,Math.round(im.height*ratio))
  let a=canvas(w,h),g=a.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,w,h)
@@ -90,7 +132,11 @@ async function panel(k,s,second=false){
   for(let i=0;i<v.length;i+=4){v[i]=(p[i]*.299+p[i+1]*.587+p[i+2]*.114);v[i+3]=p[i+3]}
   if(mask==='black'||mask==='white')flood(v,w,h,mask==='black',s.threshold)
  }
- if(mask!=='none'&&s.trim>0){
+ if(s.strokes.length){
+  m.putImageData(ma,0,0);strokeMask(m,s,w,h)
+  v.set(m.getImageData(0,0,w,h).data)
+ }
+ if((mask!=='none'||s.strokes.length)&&s.trim>0){
   const orig=v.slice(),r=s.trim
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
    let i=(y*w+x)*4+3
@@ -103,9 +149,9 @@ async function panel(k,s,second=false){
   p[i+3]=255
  }
  g.putImageData(data,0,0);m.putImageData(ma,0,0)
- if(!second)strokeMask(m,s,w,h)
+
  g.globalCompositeOperation='destination-in'
- if(mask!=='none'&&s.feather)g.filter='blur('+s.feather+'px)'
+ if((mask!=='none'||s.strokes.length)&&s.feather)g.filter='blur('+s.feather+'px)'
  g.drawImage(matte,0,0)
  return cache(processed,key,a,14)
 }
@@ -117,11 +163,27 @@ function cover(g,a,k,s,t,x=0,y=0,w=1920,h=1080,fit=false){
  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.drawImage(a,x+X+w*s.x/100,y+Y+h*s.y/100,W,H);g.restore()
 }
 function label(g,fx,t,s){
- const x=19.2*fx.x,y=10.8*fx.y,n=fx.size
- g.save();g.textAlign='center';g.textBaseline='middle';g.font=n+'px "Hiragino Mincho ProN","Songti SC","Noto Serif CJK JP",serif'
- if(fx.badge){g.fillStyle=fx.text==='朝'?'#365775':s.accent;g.fillRect(x-n*.7,y-n*.7,n*1.4,n*1.4)}
+ if(!fx.text.trim()||fx.hidden||(fx.side&&s.mode!=='split'))return
+ const letters=Array.from(fx.text),count=fx.reveal?Math.ceil(t*letters.length):letters.length
+ const split=s.split*19.2,left=fx.side==='right'?split:0
+ const width=fx.side?(fx.side==='left'?split:1920-split):1920
+ let x=left+width*fx.x/100,y=10.8*fx.y,n=fx.size
+ g.save();g.textAlign='center';g.textBaseline='middle'
+ const font=size=>size+'px "Hiragino Mincho ProN","Songti SC","Noto Serif CJK JP",serif'
+ g.font=font(n)
+ const w=fx.vertical?1:Math.max(1,g.measureText(fx.text).width/n)
+ const h=fx.vertical?1+(letters.length-1)*1.16:1
+ if(fx.side){
+  n=Math.min(n,(width-24)/(w+.4),1056/(h+.4))
+  x=Math.max(left+12+n*(w+.4)/2,Math.min(x,left+width-12-n*(w+.4)/2))
+  y=Math.max(12+n*(h+.4)/2,Math.min(y,1068-n*(h+.4)/2))
+  g.font=font(n)
+ }
+ if(fx.badge){
+  g.fillStyle=fx.bg||(fx.text==='朝'?'#365775':s.accent)
+  g.fillRect(x-n*(w+.4)/2,y-n*(h+.4)/2,n*(w+.4),n*(h+.4))
+ }
  g.fillStyle=fx.color
- let letters=Array.from(fx.text),count=fx.reveal?Math.ceil(t*letters.length):letters.length
  if(fx.vertical)letters.slice(0,count).forEach((c,i)=>g.fillText(c,x,y+n*1.16*(i-(letters.length-1)/2)))
  else g.fillText(letters.slice(0,count).join(''),x,y)
  g.restore()
@@ -207,12 +269,41 @@ const pad=n=>String(n).padStart(2,'0'),time=n=>pad(Math.floor(n/1440))+':'+pad(M
 function where(n){for(let [i,s] of shots.entries()){if(n<s.frames)return [i,n/Math.max(1,s.frames-1)];n-=s.frames}return [shots.length-1,1]}
 function stop(){playing=false;playId++;$('play').textContent='▶'}
 let thumbTimer
+// Diagnostic views never enter the export or the timeline thumbnails.
+async function inspectMatte(s,view){
+ const key=currentKey(s),right=rightSide(s)
+ const a=view==='before'?await imageFor(key):await panel(key,s,right)
+ const out=canvas(),g=out.getContext('2d')
+ if(view!=='alpha'){
+  g.fillStyle='#535768';g.fillRect(0,0,1920,1080)
+  g.fillStyle='#888e9e'
+  for(let y=0;y<1080;y+=40)for(let x=y%80;x<1920;x+=80)g.fillRect(x,y,40,40)
+ }
+ const z=Math.min(1920/a.width,1080/a.height),w=a.width*z,h=a.height*z
+ g.drawImage(a,(1920-w)/2,(1080-h)/2,w,h)
+ if(view==='alpha'){
+  // Rebuild from alpha alone, independent of the image's ink.
+  g.globalCompositeOperation='source-in';g.fillStyle='white';g.fillRect(0,0,1920,1080)
+  g.globalCompositeOperation='destination-over';g.fillStyle='black';g.fillRect(0,0,1920,1080)
+ }
+ return out
+}
+function proofMode(){
+ return !playing&&$('matte').open&&!$('matte').hidden?$('proof').value:'final'
+}
+$('proof').onchange=()=>{stop();preview()}
+$('matte').ontoggle=()=>{
+ $('proof').value=$('matte').open?'check':'final'
+ stop();preview()
+}
 async function preview(){
  const token=++serial,[i,t]=where(pos)
  if(i!==idx){idx=i;slot=0;settings();highlight()}
  $('clock').textContent=time(pos)+' / '+time(total());$('seek').max=total()-1;$('seek').value=pos
  $('shot').textContent='镜头 '+pad(idx+1);$('kind').textContent=modes[S().mode];$('length').textContent=shots.length+' 镜 · '+(total()/24).toFixed(1)+' 秒'
- try{let a=await render(S(),t);if(token===serial)ctx.drawImage(a,0,0);a.width=1}catch(e){stop();fail(e)}
+ const view=proofMode()
+ if(view!=='final')$('kind').textContent=$('proof').selectedOptions[0].textContent+' · 仅预览'
+ try{let a=view==='final'?await render(S(),t):await inspectMatte(S(),view);if(token===serial)ctx.drawImage(a,0,0);a.width=1}catch(e){stop();fail(e)}
 }
 function update(){stop();pos=Math.min(offset(idx)+S().frames-1,Math.max(offset(idx),pos));preview();clearTimeout(thumbTimer);let i=idx;thumbTimer=setTimeout(()=>thumb(i),130)}
 async function thumb(i){
@@ -280,27 +371,36 @@ function settings(){
   let split=s.mode==='split'
   if(!split)slot=0
   for(let j=0;j<=(split?1:0);j++){
-   let k=j?s.b:s.a,b=button((split?(j?'右 · ':'左 · '):'素材 · ')+(local.get(k)?.name||k),()=>{slot=j;settings()})
+   let k=j?s.b:s.a,b=button((split?(j?'右 · ':'左 · '):'素材 · ')+(local.get(k)?.name||k),()=>{slot=j;settings();preview()})
    b.classList.toggle('active',slot===j);$('slots').append(b)
   }
-  $('hint').textContent=(split?'点选左图或右图后换图。抠图作用于左图。':'点选素材库图片替换。')+(panels[s.a]?.mask?' 已配蒙版。':'')
-  if(split)control($('motion'),s,'split','分界位置',10,90)
+  $('hint').textContent=(split?'选中一侧换图或独立修边。':'点选素材库图片替换。')+(panels[currentKey(s)]?.mask?' 已配蒙版。':'')
+  if(split){splitControls(s);control($('motion'),s,'split','分界位置',10,90)}
   if(s.mode!=='kaleido')for(let [k,l,a,b] of [['zoom','起始缩放',40,320],['endZoom','结束缩放',40,320],['x','水平偏移',-100,100],['y','垂直偏移',-100,100]])control($('motion'),s,k,l,a,b)
   control($('grade'),s,'raw','保留原色',0,0,'checkbox')
   control($('grade'),s,'brightness','亮度',-100,100);control($('grade'),s,'contrast','对比度',0,200)
-  control($('edge'),s,'threshold','去底阈值',1,255);control($('edge'),s,'trim','收边',0,8);control($('edge'),s,'feather','羽化',0,8)
+  const key=currentKey(s),o=matteFor(s,rightSide(s)),has=panels[key]?.mask
+  $('mask').value=o.mask
+  $('maskTarget').textContent=(split?(slot?'右图 · ':'左图 · '):'素材 · ')+(local.get(key)?.name||key)
+  const floodMode=['white','black'].includes(o.mask)
+  const editable=floodMode||o.strokes.length||o.mask==='auto'&&(has||local.has(key))
+  $('maskInfo').textContent=(floodMode?'仅去除与边缘相连的底色。降低阈值可扩大范围。':o.mask==='auto'&&has?'使用内置人物蒙版。':o.mask==='auto'&&local.has(key)?'仅读取已有透明度。不透明图片请选去白底或黑底。':o.strokes.length?'已应用手工笔迹。':has?'选「原图透明度 / 内置蒙版」启用人物蒙版。':'无内置蒙版。请选择去白底、去黑底或手工修蒙版。')+' 棋盘为透明区，蒙版白色为保留区。预览不影响导出。'
+  if(floodMode)control($('edge'),o,'threshold','去底阈值',1,255)
+  if(editable){control($('edge'),o,'trim','收边',0,8);control($('edge'),o,'feather','羽化',0,8)}
+  $('edge').oninput=()=>{if(['before','final'].includes($('proof').value)){$('proof').value='check';preview()}}
  }
  $('fx').replaceChildren()
  s.fx.forEach((f,i)=>{
+  if(f.side&&s.mode!=='split')return
   let block=make('div',undefined,'fx'),bar=make('div',undefined,'bar')
-  bar.append(make('b',effects[f.name]),make('i','','grow'))
+  bar.append(make('b',f.side?(f.side==='left'?'左字设置':'右字设置'):effects[f.name]),make('i','','grow'))
   for(let [l,d] of [['↑',-1],['↓',1],['×',0]]){
    let b=button(l,()=>{if(d)[s.fx[i],s.fx[i+d]]=[s.fx[i+d],s.fx[i]];else s.fx.splice(i,1);settings();update()})
    b.disabled=!!d&&!s.fx[i+d];bar.append(b)
   }
   block.append(bar)
   const ctrl=(...v)=>control(block,f,...v)
-  if(f.name==='text'){ctrl('text','文字',0,0,'text');for(let [k,l] of [['vertical','竖排'],['reveal','逐字'],['badge','字印']])ctrl(k,l,0,0,'checkbox')}
+  if(f.name==='text'){if(!f.side)ctrl('text','文字',0,0,'text');for(let [k,l] of [['vertical','竖排'],['reveal','逐字'],['badge','字印']])ctrl(k,l,0,0,'checkbox')}
   if(['sand','text','halo','eyes'].includes(f.name)){ctrl('x','水平');ctrl('y','垂直');if(f.name!=='eyes')ctrl('color','颜色',0,0,'color')}
   if(['text','halo','eyes'].includes(f.name))ctrl('size',f.name==='halo'?'半径 × ½':'字号',18,500)
   if(['noise','eyes'].includes(f.name))ctrl('amount',f.name==='noise'?'强度':'眼距')
@@ -313,7 +413,12 @@ function settings(){
 }
 $('mode').onchange=e=>{let s=S();s.mode=e.target.value;if(['figure','dissolve'].includes(s.mode)&&s.mask==='none')s.mask='auto';settings();update()}
 $('frames').onchange=e=>{let n=S().frames=Math.min(1440,Math.max(1,Math.round(+e.target.value||1)));e.target.value=n;update()}
-for(let k of ['ink','paper','accent','mask'])$(k).oninput=e=>{S()[k]=e.target.value;update()}
+$('mask').oninput=()=>{
+ matteFor(S(),rightSide(S())).mask=$('mask').value
+ if($('proof').value!=='alpha')$('proof').value='check'
+ settings();update()
+}
+for(let k of ['ink','paper','accent'])$(k).oninput=e=>{S()[k]=e.target.value;update()}
 colors.forEach(([ink,paper,accent],i)=>{let b=button('',()=>{Object.assign(S(),{ink,paper,accent,raw:false});settings();update()});b.title=['夜墨','朝蓝','朱染','金箔','浅青'][i];b.style.background='linear-gradient(120deg,'+ink+' 41%,'+paper+' 42% 72%,'+accent+' 73%)';$('swatches').append(b)})
 $('plus').onclick=()=>{
  let f=effect($('effect').value)
@@ -342,7 +447,7 @@ function library(){
    if(k.startsWith('@')){s.ref=n;s.mode=native?'original':'ref';s.frames=+refs[n][1]-refs[n][0];s.fx=[];pos=offset(idx)}
    else{
     if(['ref','original','card'].includes(s.mode)){s.mode='panel';slot=0}
-    if(slot)s.b=k;else{s.a=k;s.strokes=[]}
+    if(rightSide(s)){s.b=k;matteFor(s,true).strokes=[]}else{s.a=k;s.strokes=[]}
    }
    settings();update()
   })
@@ -373,7 +478,7 @@ function download(blob,name){
 }
 function savePng(el,name){el.toBlob(b=>{if(b)download(b,name+'.png');else setStatus('无法导出图片')})}
 $('png').onclick=async()=>{stop();try{savePng(await render(S(),where(pos)[1]),'MAD-'+pos)}catch(e){fail(e)}}
-$('cutout').onclick=async()=>{try{savePng(await panel(S().a,S()),'cutout')}catch(e){fail(e)}}
+$('cutout').onclick=async()=>{try{savePng(await panel(currentKey(S()),S(),rightSide(S())),'cutout')}catch(e){fail(e)}}
 let draft,penDown=false,paintJob=0
 async function paint(){
  let job=++paintJob
@@ -381,7 +486,9 @@ async function paint(){
  if(job!==paintJob)return
  p.width=a.width;p.height=a.height;p.getContext('2d').drawImage(a,0,0)
 }
-$('brush').onclick=async()=>{stop();draft=structuredClone(S());try{await paint();$('painter').showModal()}catch(e){fail(e)}}
+$('brush').onclick=async()=>{stop();draft=structuredClone(S())
+ if(rightSide(draft)){Object.assign(draft,matteFor(draft,true));draft.a=draft.b;draft.mode='panel'}
+ try{await paint();$('painter').showModal()}catch(e){fail(e)}}
 function point(e){
  let r=$('paint').getBoundingClientRect()
  return [nearest((e.clientX-r.x)/r.width),nearest((e.clientY-r.y)/r.height)]
@@ -393,7 +500,7 @@ $('paint').onpointerdown=e=>{
 $('paint').onpointermove=e=>{if(penDown){draft.strokes.at(-1).p.push(point(e));paint()}}
 $('paint').onlostpointercapture=()=>penDown=false
 $('resetMask').onclick=()=>{draft.strokes=[];paint()}
-$('apply').onclick=()=>{S().strokes=draft.strokes;$('painter').close();update()}
+$('apply').onclick=()=>{matteFor(S(),rightSide(S())).strokes=draft.strokes;$('painter').close();$('proof').value='check';settings();update()}
 $('cancelPaint').onclick=()=>$('painter').close()
 $('help').onclick=()=>$('manual').showModal()
 function asData(file){return new Promise((ok,bad)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=bad;r.readAsDataURL(file)})}
@@ -433,7 +540,19 @@ $('project').onchange=async e=>{
    validate(s,shot());check(Object.hasOwn(modes,s.mode)&&Number.isInteger(s.frames)&&s.frames>0&&s.frames<=1440&&Number.isInteger(s.ref)&&refs[s.ref]&&Array.isArray(s.fx)&&Array.isArray(s.strokes))
    for(let k of [s.a,s.b])check(incoming.has(k)||Object.hasOwn(panels,k))
    for(let f of s.fx){validate(f,effect('text'));check(Object.hasOwn(effects,f.name)&&f.start>=0&&f.end<=100&&f.start<f.end)}
-   for(let l of s.strokes)check(Number.isFinite(l.r)&&Array.isArray(l.p)&&l.p.length&&l.p.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))
+   // Migrate only the original template's fixed-position badges.
+   for(const f of s.fx){
+    if(s.mode==='split'&&f.name==='text'&&f.badge&&!f.side&&f.y===85&&f.size===147&&
+       ((f.x===8&&f.text==='夜')||(f.x===92&&f.text==='朝'))){
+     f.side=f.x===8?'left':'right';f.x=f.x===8?16:84
+     f.bg=f.side==='left'?s.accent:'#365775'
+    }
+    if(f.side)check(f.name==='text'&&['left','right'].includes(f.side)&&/^#[a-f0-9]{6}$/i.test(f.bg)&&s.split>=10&&s.split<=90)
+   }
+   for(const o of [s,matteFor(s,true)]){
+    check(['auto','white','black','none'].includes(o.mask)&&Array.isArray(o.strokes)&&Number.isInteger(o.trim)&&o.trim>=0&&o.trim<=8&&Number.isFinite(o.threshold)&&Number.isFinite(o.feather)&&o.feather>=0&&o.feather<=8)
+    for(let l of o.strokes)check(Number.isFinite(l.r)&&Array.isArray(l.p)&&l.p.length&&l.p.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))
+   }
    if(!native&&s.mode==='original')s.mode='ref'
    if(offline&&(['ref','original'].includes(s.mode)||[s.a,s.b].some(k=>!incoming.has(k)&&!names.includes(k))))throw Error('该工程需要在线版或本地服务的素材库')
   }

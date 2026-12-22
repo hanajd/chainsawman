@@ -22,15 +22,17 @@
 <div class="colors"><label>墨色<input type="color" id="ink"></label><label>纸色<input type="color" id="paper"></label><label>强调<input type="color" id="accent"></label></div>
 <div id="grade"></div></details>
 <details id="matte"><summary>抠图与修边</summary>
-<label>方式<select id="mask"><option value="none">保留原图</option><option value="auto">原图透明度 / 内置蒙版</option><option value="white">去除边缘白底</option><option value="black">去除边缘黑底</option></select></label><div id="edge"></div>
+<p id="maskTarget"></p>
+<label>方式<select id="mask"><option value="none">保留原图</option><option value="auto">原图透明度 / 内置蒙版</option><option value="white">去除边缘白底</option><option value="black">去除边缘黑底</option></select></label><label>画布预览<select id="proof"><option value="final">合成画面</option><option value="check">透明棋盘</option><option value="alpha">黑白蒙版</option><option value="before">原始素材</option></select></label>
+<p id="maskInfo"></p><div id="edge"></div>
 <button id="brush">手工修蒙版</button> <button id="cutout">透明 PNG</button></details>
 <details open><summary>叠加效果</summary><div id="fx"></div><div class="pair"><select id="effect" aria-label="选择效果"></select><button id="plus">＋ 添加</button></div></details>
 </div></aside></main>
 <input hidden type="file" id="files" webkitdirectory multiple><input hidden type="file" id="images" multiple accept="image/png,image/jpeg,image/webp,image/avif,image/gif"><input hidden type="file" id="project" accept=".json">
-<dialog id="manual"><h2>朝与夜　/　开始创作</h2><p>点选下方镜头，选择右侧的素材位置，再点击左侧缩略图。换图后可调整焦点、动画、色调和蒙版。效果从上至下叠加，起止值为镜头内的百分比。</p>
+<dialog id="manual"><h2>朝与夜　/　开始创作</h2><p>点选下方镜头，选择右侧的素材位置，再点击左侧缩略图。换图后可调整焦点、动画、色调和蒙版。双人分屏在左右素材下方编辑字印。留空可单独隐藏，在叠加效果中调整位置和时段。效果从上至下叠加，起止值为镜头内的百分比。</p>
 <p>「本地」读取你选择的图片和子目录，不上传文件。文件夹选择不可用时请点「导入图片」。保存工程会将用到的本地图片写进 JSON，分享工程前请检查内容。</p>
 <p>空格播放，左右键逐帧。导出为无声视频，优先使用 MP4，编码不可用时尝试 WebM。长序列建议分段导出。浏览器工作台的工程与 Python 命令行配方格式独立。</p>
 <p id="version"></p><p>仅使用有权使用的素材。<a href="https://github.com/hanajd/chainsawman" target="_blank" rel="noreferrer">查看代码和原图出处</a></p><form method="dialog"><button class="primary">知道了</button></form></dialog>
 <dialog id="painter"><h2>修整人物轮廓</h2><canvas id="paint"></canvas><div class="bar"><select id="pen"><option>擦除</option><option>恢复</option></select><input type="range" id="radius" min="2" max="90" value="22"><button id="resetMask">重置</button><button id="cancelPaint">取消</button><button id="apply" class="primary">应用</button></div></dialog>
 <dialog id="progress"><h2>导出视频</h2><p id="encoding"></p><progress id="meter"></progress><button id="abort">取消</button></dialog>
-<script src="studio/library.js?v=2"></script><script src="studio/demo.js"></script><script src="studio/video.js"></script><script src="studio/app.js?v=2"></script></html>
+<script src="studio/library.js?v=2"></script><script src="studio/demo.js"></script><script src="studio/video.js"></script><script src="studio/app.js?v=4"></script></html>
