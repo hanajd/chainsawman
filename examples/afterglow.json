@@ -1,0 +1,8 @@
+[
+  {"mode":"light","assets":["window"],"frames":60},
+  {"mode":"split","assets":["direct","face"],"frames":48,"split":0.5},
+  {"mode":"kaleido","assets":["pair"],"frames":18},
+  {"mode":"door","assets":["room"],"frames":42,"paper":"#15131b","ink":"#ede3d3"},
+  {"mode":"dissolve","assets":["mirror"],"frames":54,"paper":"#15131b"},
+  {"mode":"card","frames":66,"paper":"#161624","effects":[{"name":"text","text":"残光","color":"#fff2d9","size":166,"start":0.12}]}
+]

@@ -1,0 +1,4 @@
+interface:
+  display_name: "朝与夜 · 静止系 MAD"
+  short_description: "从一句创意生成漫画镜头清单、分镜图和可编辑的静止系短片"
+  default_prompt: "用 $chainsawman-mad 做一段 12 秒的朝与夜静止系 MAD，主题是错过末班车，交付镜头清单、分镜图和无声 MP4。"

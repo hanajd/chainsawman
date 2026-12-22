@@ -36,7 +36,7 @@ class Studio(BaseHTTPRequestHandler):
             mime = "image/jpeg"
         elif (
             re.fullmatch(
-                r"index\.html|studio/(app\.js|style\.css|video\.js|library\.js|demo\.js)|assets/panels-\d\d\.zip|keyframes/(reference|clean)\.zip",
+                r"index\.html|studio/(cards\.js|tools\.js|app\.js|style\.css|video\.js|library\.js|demo\.js)|assets/panels-\d\d\.zip|keyframes/(reference|clean)\.zip",
                 path,
             )
             and (ROOT / path).is_file()

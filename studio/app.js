@@ -217,7 +217,7 @@ function rightSide(s){return s.mode==='split'&&slot===1}
 function currentKey(s){return rightSide(s)?s.b:s.a}
 async function panel(k,s,second=false){
  if(second)s={...s,...matteFor(s,true)}
- const mask=s.mask,high=second?s.paper:s.mode==='split'?'#ffdfd0':s.mode==='figure'&&s.paper==='#101c37'?'#ffe6bd':s.paper
+ const mask=s.mask,high=second?s.paper:s.mode==='split'?(s.paper===colors[0][1]&&s.accent===colors[0][2]?'#ffdfd0':blend(s.paper,s.accent,.16)):s.mode==='figure'&&s.paper==='#101c37'?'#ffe6bd':s.paper
  let key=JSON.stringify([k,mask,s.threshold,s.trim,s.feather,s.ink,high,s.raw,s.brightness,s.contrast,s.strokes])
  if(processed.has(key))return processed.get(key)
  const im=await imageFor(k),ratio=Math.min(1,2400/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*ratio)),h=Math.max(1,Math.round(im.height*ratio))
@@ -289,7 +289,7 @@ function label(g,fx,t,s){
  g.restore()
 }
 function shade(g,t,s){
- g.save();g.fillStyle='#11182f99';g.beginPath();g.rect(0,0,1920,1080)
+ g.save();g.fillStyle=s.ink+'99';g.beginPath();g.rect(0,0,1920,1080)
  for(let i=-3;i<9;i++)for(let j=-2;j<5;j++){
   let x=i*345+360*t-j*95,y=j*388+70*t+i*25
   g.moveTo(x,y);g.lineTo(x+307,y+23);g.lineTo(x+211,y+375);g.lineTo(x-96,y+352);g.closePath()
@@ -335,6 +335,7 @@ function halo(g,f,t,s){
 async function render(s,t){
  let out=canvas(),g=out.getContext('2d')
  g.fillStyle=s.paper;g.fillRect(0,0,1920,1080)
+ if(s.mode==='card'&&s.card)CardStudio.draw(g,s,t)
  s.fx.filter(f=>f.name==='halo').forEach(f=>halo(g,f,t,s))
  if(s.mode==='original'&&native){
   const [a,b]=refs[s.ref],f=+a+Math.round(t*(b-a-1))
@@ -350,7 +351,7 @@ async function render(s,t){
   else if(s.mode==='door'){
    let w=960*(1-nearest((t-.12)/.8))**1.7
    g.save();g.beginPath();g.rect(960-w,0,w*2,860);g.clip();cover(g,a,s.a,s,t,0,0,1920,860);g.restore()
-   g.fillStyle='#deae67';g.beginPath();g.moveTo(960-w,860);g.lineTo(960+w,860);g.lineTo(610+1.15*w,1080);g.lineTo(610-1.15*w,1080);g.fill()
+   g.fillStyle=s.accent;g.beginPath();g.moveTo(960-w,860);g.lineTo(960+w,860);g.lineTo(610+1.15*w,1080);g.lineTo(610-1.15*w,1080);g.fill()
   }else if(s.mode==='dissolve'){
    let p=canvas(),d=p.getContext('2d');cover(d,a,s.a,s,t,0,0,1920,1080,true)
    for(let i=0;i<240;i++)for(let j=0;j<135;j++){
@@ -456,8 +457,33 @@ function control(parent,o,k,label,min=0,max=100,type='range'){
  a.oninput=()=>{o[k]=type==='range'?+a.value:type==='checkbox'?a.checked:a.value;if(type==='range')val.textContent=a.value;update()}
  row.append(a);if(type==='range')row.append(val);parent.append(row)
 }
+const cardOptions=Object.fromEntries(CardStudio.styles.map(v=>[v,v]))
+option($('newCard'),cardOptions)
+$('newCard').onchange=e=>{
+ if(!e.target.value)return
+ const s=shot('card','pair','face',60)
+ s.card=CardStudio.make(e.target.value)
+ const current=S()
+ Object.assign(s,{ink:current.ink,paper:current.paper,accent:current.accent,palette:current.palette})
+ e.target.value=''
+ shots.splice(idx+1,0,s);select(idx+1,true)
+}
+function cardControls(s){
+ const host=$('motion'),o=s.card
+ const row=make('label','整卡版式'),picker=make('select');option(picker,cardOptions)
+ picker.value=o.layout;picker.onchange=()=>{o.layout=picker.value
+  const defaults=CardStudio.make(o.layout)
+  Object.assign(o,{reveal:defaults.reveal,flash:defaults.flash,numbered:defaults.numbered})
+  settings();update()}
+ row.append(picker);host.append(row)
+ for(const [k,l] of [['title','主文'],['sub','副文'],['mark','题字首字']])control(host,o,k,l,0,0,'text')
+ if(o.layout==='输入转换')control(host,o,'reading','转换前',0,0,'text')
+ for(const [k,l] of [['numbered','汉字编号'],['reveal','逐字累加'],['flash','反色插帧']])control(host,o,k,l,0,0,'checkbox')
+ control(host,o,'number','起始编号',1,999)
+}
 function settings(){
  const s=S(),ref=['ref','original'].includes(s.mode)
+ syncColors(s)
  $('left').disabled=!idx;$('right').disabled=idx===shots.length-1;$('remove').disabled=shots.length===1
  for(let k of ['mode','frames','ink','paper','accent','mask'])$(k).value=s[k]
  $('slots').replaceChildren();$('motion').replaceChildren();$('grade').replaceChildren();$('edge').replaceChildren()
@@ -467,7 +493,10 @@ function settings(){
   $('hint').textContent='原镜头 '+refs[s.ref][0]+' – '+refs[s.ref][1]+' 帧 · '+(s.mode==='original'&&native?'本地逐帧渲染':'参考静帧，可叠加演出')
   control($('motion'),s,'caption','中文字幕',0,0,'checkbox')
   $('motion').append(make('p','关闭后保留日文歌词和设计字。'))
- }else if(s.mode==='card')$('hint').textContent='可添加文字、砂字沙漏等效果。'
+ }else if(s.mode==='card'){
+  $('hint').textContent=s.card?'整卡按全文定位。拖动进度条看文字累加。副文可留空。':'可添加文字、砂字沙漏等效果。'
+  if(s.card)cardControls(s)
+ }
  else{
   let split=s.mode==='split'
   if(!split)slot=0
@@ -529,8 +558,117 @@ $('mask').oninput=()=>{
  if($('proof').value!=='alpha')$('proof').value='check'
  settings();update()
 }
-for(let k of ['ink','paper','accent'])$(k).oninput=e=>{S()[k]=e.target.value;update()}
-colors.forEach(([ink,paper,accent],i)=>{let b=button('',()=>{Object.assign(S(),{ink,paper,accent,raw:false});settings();update()});b.title=['夜墨','朝蓝','朱染','金箔','浅青'][i];b.style.background='linear-gradient(120deg,'+ink+' 41%,'+paper+' 42% 72%,'+accent+' 73%)';$('swatches').append(b)})
+function luma(c){const [r,g,b]=rgb(c);return .299*r+.587*g+.114*b}
+function blend(a,b,t){
+ const hi=rgb(b)
+ return '#'+rgb(a).map((n,i)=>Math.round((1-t)*n+t*hi[i]).toString(16).padStart(2,'0')).join('')
+}
+const schemeFields=['ink','paper','accent','raw','palette']
+let lastPalette=[],draggingColor=false
+function snapshotColor(list){
+ lastPalette=list.map(s=>({s,old:Object.fromEntries(schemeFields.map(k=>[k,s[k]])),
+  text:s.fx.filter(f=>f.name==='text').map(f=>[f,f.color,f.bg])}))
+ $('undoColor').disabled=false
+}
+function syncColors(s){
+ const cfg=s.palette||{scheme:'分裂互补',hue:348,sat:73,dark:false}
+ for(const key of ['ink','paper','accent'])$(key).value=s[key]
+ for(const key of ['scheme','hue','sat'])$(key).value=cfg[key]
+ $('dark').checked=cfg.dark
+ $('hueVal').textContent=cfg.hue+'°';$('satVal').textContent=cfg.sat+'%'
+ Array.from($('swatches').children).forEach((b,i)=>b.classList.toggle('active',
+  MadTools.presets[i].slice(1).join('')===s.ink+s.paper+s.accent))
+}
+function paintPalette(s,values,cfg){
+ Object.assign(s,values,{raw:false,palette:cfg})
+ if($('linkType').checked)for(const f of s.fx){
+  if(f.name!=='text')continue
+  if(f.badge){
+   f.bg=f.side==='right'?s.ink:s.accent
+   f.color=luma(f.bg)>145?'#11111c':'#fff8eb'
+  }else f.color=f.style==='hollow'?s.accent:s.ink
+ }
+}
+function applyHere(values,cfg){
+ if(!draggingColor)snapshotColor([S()])
+ paintPalette(S(),values,cfg)
+ settings();update()
+}
+option($('scheme'),Object.fromEntries(Object.keys(MadTools.schemes).map(k=>[k,k])))
+for(const key of ['ink','paper','accent','hue','sat','scheme','dark']){
+ const input=$(key)
+ input.onpointerdown=()=>{snapshotColor([S()]);draggingColor=true}
+ input.oninput=()=>{
+  if(['ink','paper','accent'].includes(key))applyHere({[key]:input.value})
+  else mixColors()
+ }
+ input.onchange=()=>{draggingColor=false}
+}
+window.addEventListener('pointerup',()=>draggingColor=false)
+window.addEventListener('pointercancel',()=>draggingColor=false)
+function mixColors(){
+ const cfg={scheme:$('scheme').value,hue:+$('hue').value,sat:+$('sat').value,dark:$('dark').checked}
+ applyHere(MadTools.formula(cfg),cfg)
+}
+$('mix').onclick=mixColors
+MadTools.presets.forEach(([name,ink,paper,accent])=>{
+ const b=button(name,()=>applyHere({ink,paper,accent}))
+ b.title=[name,ink,paper,accent].join(' · ')
+ b.style.background='linear-gradient(115deg,'+ink+' 36%,'+paper+' 36% 70%,'+accent+' 70%) top / 100% 17px no-repeat, #192335'
+ $('swatches').append(b)
+})
+$('allColor').onclick=()=>{
+ const list=shots.filter(s=>!['original','ref'].includes(s.mode))
+ snapshotColor(list)
+ const {ink,paper,accent,palette}=S()
+ for(const s of list)paintPalette(s,{ink,paper,accent},palette)
+ select(idx,true);setStatus('已统一 '+list.length+' 镜配色 · 可撤销')
+}
+$('undoColor').onclick=()=>{
+ for(const {s,old,text} of lastPalette){
+  Object.assign(s,old)
+  for(const [f,color,bg] of text)Object.assign(f,{color,bg})
+ }
+ lastPalette=[];$('undoColor').disabled=true;select(idx,true);setStatus('已还原上一次配色')
+}
+const aiSample=[
+  {"mode":"light","assets":["window"],"frames":60},
+  {"mode":"split","assets":["direct","face"],"frames":48,"split":0.5},
+  {"mode":"kaleido","assets":["pair"],"frames":18},
+  {"mode":"door","assets":["room"],"frames":42,"paper":"#15131b","ink":"#ede3d3"},
+  {"mode":"dissolve","assets":["mirror"],"frames":54,"paper":"#15131b"},
+  {"mode":"card","frames":66,"paper":"#161624","effects":[{"name":"text","text":"残光","color":"#fff2d9","size":166,"start":0.12}]}
+]
+$('aiPrompt').value=[
+ '请为我创作 12 秒、24 fps 静止系 MAD。主题是【残光，可改】。以朝和夜的关系推进镜头，留出停顿，表情与文案呼应。只输出合法 JSON 数组，禁止解释、代码和外链。每镜例如 {"mode":"light","assets":["window"],"frames":48}。总帧数 288，单镜 1 到 1440 帧，帧数为整数。',
+ '可用模式 panel 特写、light 窗影、door 合门、kaleido 万花筒、figure 立绘、dissolve 消蚀，各一张图。split 两张，按左右顺序。card 纯字卡用空数组。可选 paper、ink 为 #RRGGBB，保证明暗反差。split 分界为 0.1 到 0.9 的常数。',
+ '网页专用整卡可写 {"mode":"card","assets":[],"frames":60,"card":{"layout":"汉字索引","title":"朝と夜","sub":"朝与夜","mark":"夜"}}。layout 仅用 '+CardStudio.styles.join('、')+'。输入转换请在 card 内补充 reading。该字段仅用于网页，不用于命令行。',
+ '素材名：direct 夜正面，yeye 夜眼睛，slant 夜逆光，face 朝微笑，aeye 朝眼睛，mirror 朝立绘，tears 朝落泪，window 朝望窗外，room 朝蜷卧，alone 朝独坐，mind 朝低头，pair 双人。figure 和 dissolve 只选 slant、mirror、tears、window 或 alone。',
+ '可选 effects 数组，每项 name 仅可用 break、invert、sand、text。start、end 为 0 到 1 的小数且前小后大，省略代表整镜。text 示例 {"name":"text","text":"残光","x":960,"y":540,"size":150,"color":"#fff8e9","vertical":false}。画布 1920×1080。只用短标题，文字避开双眼。'
+].join('\n')
+$('aiOpen').onclick=()=>{stop();$('aiInfo').textContent='只导入镜头数据。命令行专用动画和曲线请用本地渲染。';$('aiBox').showModal()}
+$('aiClose').onclick=()=>$('aiBox').close()
+$('copyPrompt').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('aiPrompt').value);$('aiInfo').textContent='已复制，可粘贴给 AI 修改主题。'}
+ catch{$('aiPrompt').select();$('aiInfo').textContent='已选中文本，请手动复制。'}
+}
+$('tryPlan').onclick=()=>{
+ if($('plan').value.trim()&&!confirm('替换输入框中现有的镜头清单？'))return
+ $('plan').value=JSON.stringify(aiSample,null,2)
+}
+$('replacePlan').onchange=()=>$('aiApply').textContent=$('replacePlan').checked?'替换序列':'追加镜头'
+$('aiApply').onclick=()=>{
+ try{
+  const list=MadTools.convert($('plan').value,{panels,shot,effect,cards:CardStudio,allowed:offline?names:null})
+  const replace=$('replacePlan').checked,first=replace?0:shots.length
+  if(first+list.length>1000)throw Error('序列不能超过 1000 镜')
+  if(replace&&!confirm('将替换全部镜头，未保存的编辑会丢失。继续吗？'))return
+  shots=replace?list:shots.concat(list)
+  $('aiBox').close();$('replacePlan').checked=false;$('replacePlan').onchange()
+  $('matte').open=false;select(first,true)
+  setStatus('已导入 '+list.length+' 镜 · '+(list.reduce((n,s)=>n+s.frames,0)/24).toFixed(2)+' 秒')
+ }catch(e){$('aiInfo').textContent=e instanceof SyntaxError?'JSON 格式错误，请检查引号、逗号与方括号。':e.message}
+}
 $('plus').onclick=()=>{
  let f=effect($('effect').value)
  if(f.name==='halo'){f.color='#e9b75f';f.y=34}
@@ -698,6 +836,15 @@ $('project').onchange=async e=>{
    await loadImg(a.url);incoming.set(a.k,a)
   }
   for(let s of data.shots){
+   if(s.card){
+    s.card.reading??=''
+    validate(s.card,CardStudio.make('留白短句'))
+    check(CardStudio.styles.includes(s.card.layout)&&Number.isInteger(s.card.number)&&s.card.number>0&&s.card.number<=999)
+   }
+   if(s.palette){
+    const p=s.palette
+    check(Object.hasOwn(MadTools.schemes,p.scheme)&&Number.isInteger(p.hue)&&p.hue>=0&&p.hue<360&&Number.isInteger(p.sat)&&p.sat>=0&&p.sat<=100&&typeof p.dark==='boolean')
+   }
    validate(s,shot());check(Object.hasOwn(modes,s.mode)&&Number.isInteger(s.frames)&&s.frames>0&&s.frames<=1440&&Number.isInteger(s.ref)&&refs[s.ref]&&Array.isArray(s.fx)&&Array.isArray(s.strokes))
    for(let k of [s.a,s.b])check(incoming.has(k)||Object.hasOwn(panels,k))
    for(let f of s.fx){validate(f,effect('text'));check(Object.hasOwn(effects,f.name)&&f.start>=0&&f.end<=100&&f.start<f.end)}

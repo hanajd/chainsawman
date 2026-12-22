@@ -31,3 +31,11 @@ label input[type=checkbox]{width:auto;accent-color:var(--morning)}
 @media(min-width:781px) and (max-width:1090px){.pad button{font-size:12px}.bar{gap:4px}.bar span,.transport span{display:none}.bar button{font-size:12px;padding:5px}.transport{gap:4px}.transport output{font-size:11px}}
 #grid{grid-auto-rows:max-content;flex:1;min-height:0}#grid button{align-self:start}#grid img{height:auto;min-height:84px}#grid.refs img{min-height:0}
 @media(max-width:780px){#grid{flex:auto}#library{min-height:200px}}
+#swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#swatches button{height:42px;padding-top:19px;font-size:12px;color:#e3e7f2}
+#swatches button.active{outline:2px solid var(--morning)}
+#harmonies button{font-size:12px;padding:6px}
+#aiBox{width:min(94vw,580px);max-height:90vh;overflow:auto}
+#aiBox textarea{width:100%;padding:10px;background:#101829;color:#e8eff9;border:1px solid #48617c;border-radius:6px;font:13px/1.5 monospace;resize:vertical}
+#aiBox .bar{min-height:48px}
+#aiInfo{overflow-wrap:anywhere;color:#f6bf80}

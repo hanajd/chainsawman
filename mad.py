@@ -7,7 +7,7 @@ from math import cos, pi
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "engine"))
 import cast as c
-from PIL import Image, ImageOps, ImageDraw
+from PIL import Image, ImageOps, ImageDraw, ImageColor
 
 
 def value(k, t):
@@ -29,6 +29,8 @@ def compose(s, t):
     fg = s.get("ink", c.INK)
     paper = s.get("paper", c.P)
     im = Image.new("RGB", (1920, 1080), paper)
+    if "ink" not in s and mode in ("panel", "card", "split", "door") and ImageColor.getcolor(paper, "L") < 128:
+        fg = c.P
     if mode == "original":
         start, end = s["range"]
         if not 0 <= start < end <= 6332:
@@ -40,7 +42,7 @@ def compose(s, t):
         x = int(1920 * value(s.get("split", 0.5), t))
         if not 10 < x < 1910:
             raise ValueError("Split must stay inside frame")
-        c.fill(im, keys[0], (0, 0, x - 3, 1080), fg, c.PEACH)
+        c.fill(im, keys[0], (0, 0, x - 3, 1080), s.get("ink", c.INK), c.PEACH)
         c.fill(im, keys[1], (x + 3, 0, 1917 - x, 1080), fg, paper)
     elif mode == "panel":
         c.fill(
@@ -105,6 +107,8 @@ def load(path):
     if not isinstance(shots, list) or not shots:
         raise ValueError("Expected non-empty shot list")
     for s in shots:
+        if "card" in s:
+            raise ValueError("Use the web studio for card layouts or replace card with text effects")
         if type(s["frames"]) != int or s["frames"] < 1:
             raise ValueError("frames must be positive integer")
         for k in s.get("assets", []):
