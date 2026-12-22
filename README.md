@@ -1,2 +1,76 @@
-# chainsawman
-朝与夜 · 物语风静止系 MAD 镜头工具箱 | Composable manga shots, keyframes and animation presets for Asa &amp; Yoru
+# 朝与夜 · chainsawman
+
+用《电锯人》第二部三鹰朝和夜的漫画素材，组合物语风静止系 MAD 镜头。改 JSON 就能换图、调节奏、叠效果。默认输出 1920 × 1080 的静帧或无声 MP4。
+
+![朝与夜的双联、推拉门、画格破碎、目字遮瞳、砂字沙漏与光环](keyframes/duet.jpg)
+
+[178 个素材名与缩略图](assets/gallery.jpg) · [120 张参考帧 ZIP](keyframes/reference.zip) · [按时间找镜头](keyframes/shots.csv) · [查看组合示例](examples/remix.json)
+
+## 先出一张图
+
+建议 Python 3.12。系统需有中日文字体，导出视频还需 FFmpeg（含 libx264）。Ubuntu 可安装 fonts-noto-cjk 和 ffmpeg。macOS 会尝试读取冬青明朝体，Windows 会尝试日文明朝或微软雅黑。缺字时把环境变量 MAD_FONT 设为支持中日文的字体文件路径。
+
+```sh
+git clone https://github.com/hanajd/chainsawman.git
+cd chainsawman
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python mad.py examples/original.json --frame 26 -o out/duet.png
+python mad.py examples/remix.json -o out/remix.mp4
+```
+
+Windows PowerShell 用 `py -3.12 -m venv .venv` 和 `.venv\Scripts\Activate.ps1` 创建、激活环境。示例自带压缩漫画裁切和蒙版，可离线渲染，无需原片、歌曲、云盘或 Git LFS。
+
+## 换图、换动画
+
+把以下内容保存为 my.json，运行 `python mad.py my.json -o out/my.mp4`。第一镜让窗影扫过人物，最后三分之一碎裂。第二镜用两张脸做分屏，中缝停在中央后出现文字。
+
+```json
+[
+  {
+    "mode": "light", "assets": ["window"], "frames": 48,
+    "effects": [{"name": "break", "start": 0.67, "seed": 97}]
+  },
+  {
+    "mode": "split", "assets": ["direct", "face"], "frames": 48,
+    "split": [[0, 0.40], [0.35, 0.50], [1, 0.50]],
+    "effects": [{"name": "text", "text": "夜", "start": 0.35,
+                 "x": 160, "y": 870, "size": 180, "color": "#ba1232"}]
+  }
+]
+```
+
+- 在[选图表](assets/gallery.jpg)查名字。将 window 换成 mirror、把 light 改为 kaleido，后面的破碎效果仍会生效。使用 figure 或 dissolve 时优先选 [index.json](assets/index.json) 中 mask 为 true 的图。
+- frames 为帧数，默认每秒 24000/1001 帧。用 `--fps 24` 改播放速度。例子中的 `--frame 26` 是组合后从零计数的第 26 帧。
+- 效果按数组顺序叠加。start、end 是本镜头 0 到 1 的比例，默认覆盖整镜。split、zoom、close 和文字的 x、y、size 支持常数或时间递增的 [进度, 数值] 列表，节点间用余弦缓入缓出。文字位置相对于 1920 × 1080，竖排以首字中心定位。
+- [remix](examples/remix.json) 演示分屏、窗影、破碎、万花筒、关门、沙漏和消蚀。[portrait](examples/portrait.json) 演示推近、反相和人物蒙版。[original](examples/original.json) 用原工程时间轴重放指定镜头。
+
+| mode | 画面 | 主要参数 |
+| --- | --- | --- |
+| panel / split | 单幅 / 双联 | 一张图与 zoom ≥ 1，或两张图与 split |
+| light / kaleido | 窗影 / 三角万花筒 | 一张图，light 的 day 切换冷暖 |
+| figure / dissolve | 抠图 / 消蚀 | 一张图，tone 控制亮部 |
+| door | 门缝与透视投影 | 一张图，close 从 0 开到 1 合 |
+| card | 纯色卡 | paper 背景色，可叠字和砂 |
+| original | 原工程时间片段 | range 为左闭右开帧区间，captions 控制中文字幕 |
+
+可叠加 text（text、size、color、x、y、vertical）、sand（100 个红色「砂」的轨迹，可调 x、y）、break（seed）、invert。添加新模式或效果时在 [mad.py](mad.py) 的 compose 中实现，返回 RGB 图像。角色裁切框、眼睛锚点和轮廓在 [art.py](engine/art.py)，原作镜头调度和特殊演出在 [cast.py](engine/cast.py)，沙漏运动在 [physics.py](engine/physics.py)。
+
+## 对照原镜头
+
+![镜头细节](keyframes/light.jpg)
+
+查 [shots.csv](keyframes/shots.csv) 的入帧和出帧，例如第二段关门用 `{"mode":"original","range":[999,1076],"frames":77}`，放在 JSON 数组内即可。改 frames 可重定时。原工程支持第 0 至 6331 帧，不含后续暮色片尾、歌曲和最终压片噪点。字体和裁切精度会影响结果。
+
+[时间轴](keyframes/timeline.json) 以入帧为键，记录原始调度。个别特写、遮瞳和神明造型由 cast.py 中的专用分支覆盖。参考帧 ZIP 内文件名为「入帧-取样帧.webp」，尺寸 960 × 540。运行 `python gallery.py` 更新选图表、时间轴和两张九宫格，`python archive.py` 重建参考帧。运行 `python -m unittest discover -s tests` 测试。
+
+## 可选高清原图
+
+持有配套原图包时运行以下命令，也可以只传其中一个或传原始合包。程序逐张核对 [SHA-256](assets/sha256.txt)，安装到被 Git 忽略的 assets/originals/。缺图自动使用随仓库提供的裁切。两包分别收录朝的 42 张图，以及夜、双人同框和官方封面共 61 张。完整安装后可用 `python pack.py` 重建压缩素材。
+
+```sh
+python import_hd.py Asa_Yoru_HD_1.zip Asa_Yoru_HD_2.zip
+```
+
+非官方同人剪辑工程。漫画与官图来自藤本树《电锯人》，详见[出处表](assets/sources.csv)。原演示曲为チャットモンチー《世界が終わる夜に》。漫画、封面、歌词等权利归各自权利人所有。公开仓库不授予第三方素材的再发行或商用许可。

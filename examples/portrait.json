@@ -1,0 +1,4 @@
+[
+ {"mode":"panel","assets":["pair"],"frames":42,"zoom":[[0,1],[0.65,1.08],[1,1.08]],"effects":[{"name":"invert","start":0.94}]},
+ {"mode":"figure","assets":["alone"],"frames":48,"effects":[{"name":"text","vertical":true,"text":"朝と夜","x":1450,"y":240,"size":185,"start":0.2}]}
+]

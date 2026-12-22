@@ -1,0 +1,1604 @@
+{
+  "aeye": {
+    "source": 83,
+    "pack": "panels-00.zip",
+    "eye": [
+      0.42996923076923077,
+      0.423728813559322
+    ],
+    "mask": false
+  },
+  "aftermath": {
+    "source": 81,
+    "pack": "panels-00.zip",
+    "eye": [
+      0.5000296735905045,
+      0.5245901639344263
+    ],
+    "mask": false
+  },
+  "alarm": {
+    "source": 84,
+    "pack": "panels-00.zip",
+    "eye": [
+      0.5626785714285715,
+      0.45
+    ],
+    "mask": false
+  },
+  "alone": {
+    "source": 24,
+    "pack": "panels-00.zip",
+    "eye": [
+      0.3704545454545454,
+      0.2719940142162365
+    ],
+    "mask": true
+  },
+  "alone2": {
+    "source": 98,
+    "pack": "panels-00.zip",
+    "eye": [
+      0.5340677966101695,
+      0.21782178217821782
+    ],
+    "mask": false
+  },
+  "alone3": {
+    "source": 28,
+    "pack": "panels-00.zip",
+    "eye": [
+      0.40389380530973445,
+      0.2918938179226795
+    ],
+    "mask": false
+  },
+  "answer": {
+    "source": 84,
+    "pack": "panels-00.zip",
+    "eye": [
+      0.501219512195122,
+      0.4935064935064935
+    ],
+    "mask": false
+  },
+  "answer2": {
+    "source": 85,
+    "pack": "panels-00.zip",
+    "eye": [
+      0.5246808510638299,
+      0.38095238095238093
+    ],
+    "mask": false
+  },
+  "aqua": {
+    "source": 22,
+    "pack": "panels-00.zip",
+    "eye": [
+      0.48415841584158414,
+      0.29285996055226826
+    ],
+    "mask": false
+  },
+  "ashamed": {
+    "source": 91,
+    "pack": "panels-00.zip",
+    "eye": [
+      0.5749740932642488,
+      0.3037974683544304
+    ],
+    "mask": false
+  },
+  "awake": {
+    "source": 65,
+    "pack": "panels-00.zip",
+    "eye": [
+      0.47423076923076923,
+      0.21568627450980393
+    ],
+    "mask": false
+  },
+  "back": {
+    "source": 81,
+    "pack": "panels-00.zip",
+    "eye": [
+      0.6157303370786517,
+      0.6311475409836066
+    ],
+    "mask": false
+  },
+  "bark": {
+    "source": 87,
+    "pack": "panels-00.zip",
+    "eye": [
+      0.40008849557522125,
+      0.45098039215686275
+    ],
+    "mask": false
+  },
+  "bed": {
+    "source": 11,
+    "pack": "panels-00.zip",
+    "eye": [
+      0.5289594356261023,
+      0.3205893186003683
+    ],
+    "mask": true
+  },
+  "bedside": {
+    "source": 27,
+    "pack": "panels-00.zip",
+    "eye": [
+      0.6477753779697624,
+      0.23416007036059808
+    ],
+    "mask": false
+  },
+  "birdfall": {
+    "source": 60,
+    "pack": "panels-01.zip",
+    "eye": [
+      0.503265306122449,
+      0.4444444444444444
+    ],
+    "mask": false
+  },
+  "birds": {
+    "source": 101,
+    "pack": "panels-01.zip",
+    "eye": [
+      0.36490654205607476,
+      0.3884297520661157
+    ],
+    "mask": false
+  },
+  "blackcat": {
+    "source": 27,
+    "pack": "panels-01.zip",
+    "eye": [
+      0.42159398496240597,
+      0.568888888888889
+    ],
+    "mask": false
+  },
+  "blade": {
+    "source": 43,
+    "pack": "panels-01.zip",
+    "eye": [
+      0.6601670146137787,
+      0.21938248267170765
+    ],
+    "mask": true
+  },
+  "blast": {
+    "source": 80,
+    "pack": "panels-01.zip",
+    "eye": [
+      0.6803242320819113,
+      0.08289241622574955
+    ],
+    "mask": true
+  },
+  "book": {
+    "source": 24,
+    "pack": "panels-01.zip",
+    "eye": [
+      0.41117117117117113,
+      0.3849624060150376
+    ],
+    "mask": false
+  },
+  "bow": {
+    "source": 39,
+    "pack": "panels-01.zip",
+    "eye": [
+      0.48520930232558135,
+      0.4995121951219513
+    ],
+    "mask": false
+  },
+  "brink": {
+    "source": 29,
+    "pack": "panels-01.zip",
+    "eye": [
+      0.6434210526315789,
+      0.09544607190412784
+    ],
+    "mask": false
+  },
+  "brink2": {
+    "source": 29,
+    "pack": "panels-01.zip",
+    "eye": [
+      0.48994219653179183,
+      0.1848490507314037
+    ],
+    "mask": false
+  },
+  "cat": {
+    "source": 24,
+    "pack": "panels-01.zip",
+    "eye": [
+      0.6503604358759429,
+      0.3073787085514834
+    ],
+    "mask": false
+  },
+  "catch": {
+    "source": 57,
+    "pack": "panels-01.zip",
+    "eye": [
+      0.6279166666666667,
+      0.37209302325581395
+    ],
+    "mask": false
+  },
+  "cathead": {
+    "source": 24,
+    "pack": "panels-01.zip",
+    "eye": [
+      0.41794871794871785,
+      0.44137931034482764
+    ],
+    "mask": false
+  },
+  "chains": {
+    "source": 47,
+    "pack": "panels-01.zip",
+    "eye": [
+      0.4317518860016764,
+      0.5134811957569914
+    ],
+    "mask": false
+  },
+  "chair": {
+    "source": 72,
+    "pack": "panels-01.zip",
+    "eye": [
+      0.4716393442622951,
+      0.13170731707317074
+    ],
+    "mask": false
+  },
+  "challenge": {
+    "source": 96,
+    "pack": "panels-01.zip",
+    "eye": [
+      0.2927002967359051,
+      0.6388888888888888
+    ],
+    "mask": false
+  },
+  "chicken": {
+    "source": 59,
+    "pack": "panels-02.zip",
+    "eye": [
+      0.4368897637795276,
+      0.3829787234042553
+    ],
+    "mask": false
+  },
+  "clasp": {
+    "source": 12,
+    "pack": "panels-02.zip",
+    "eye": [
+      0.46799347471451874,
+      0.5361256544502618
+    ],
+    "mask": false
+  },
+  "class": {
+    "source": 9,
+    "pack": "panels-02.zip",
+    "eye": [
+      0.6291228070175439,
+      0.3577292576419214
+    ],
+    "mask": false
+  },
+  "clench": {
+    "source": 98,
+    "pack": "panels-02.zip",
+    "eye": [
+      0.5814146341463415,
+      0.5217391304347826
+    ],
+    "mask": false
+  },
+  "close": {
+    "source": 97,
+    "pack": "panels-02.zip",
+    "eye": [
+      0.6987000000000001,
+      0.43902439024390244
+    ],
+    "mask": false
+  },
+  "cold": {
+    "source": 43,
+    "pack": "panels-02.zip",
+    "eye": [
+      0.506173752310536,
+      0.3047619047619048
+    ],
+    "mask": false
+  },
+  "collar": {
+    "source": 35,
+    "pack": "panels-02.zip",
+    "eye": [
+      0.5518495297805642,
+      0.24543275632490016
+    ],
+    "mask": false
+  },
+  "confess": {
+    "source": 31,
+    "pack": "panels-02.zip",
+    "eye": [
+      0.49921113689095126,
+      0.38759462759462765
+    ],
+    "mask": false
+  },
+  "corr": {
+    "source": 19,
+    "pack": "panels-02.zip",
+    "eye": [
+      0.6417322834645669,
+      0.45333333333333337
+    ],
+    "mask": false
+  },
+  "corridor": {
+    "source": 63,
+    "pack": "panels-02.zip",
+    "eye": [
+      0.5986036036036037,
+      0.5964912280701754
+    ],
+    "mask": false
+  },
+  "crane": {
+    "source": 36,
+    "pack": "panels-02.zip",
+    "eye": [
+      0.7011619283065513,
+      0.298337617823479
+    ],
+    "mask": false
+  },
+  "crowd": {
+    "source": 64,
+    "pack": "panels-02.zip",
+    "eye": [
+      0.21490196078431373,
+      0.5037037037037037
+    ],
+    "mask": false
+  },
+  "crush": {
+    "source": 61,
+    "pack": "panels-02.zip",
+    "eye": [
+      0.4011173974540312,
+      0.24067796610169492
+    ],
+    "mask": false
+  },
+  "cry": {
+    "source": 58,
+    "pack": "panels-02.zip",
+    "eye": [
+      0.603493670886076,
+      0.5285714285714286
+    ],
+    "mask": false
+  },
+  "date": {
+    "source": 16,
+    "pack": "panels-02.zip",
+    "eye": [
+      0.4484656084656084,
+      0.3605922368947579
+    ],
+    "mask": false
+  },
+  "dawn": {
+    "source": 10,
+    "pack": "panels-03.zip",
+    "eye": [
+      0.5694830659536542,
+      0.6486396677050883
+    ],
+    "mask": false
+  },
+  "decide": {
+    "source": 15,
+    "pack": "panels-03.zip",
+    "eye": [
+      0.5001136363636364,
+      0.5144331296673456
+    ],
+    "mask": false
+  },
+  "deny": {
+    "source": 92,
+    "pack": "panels-03.zip",
+    "eye": [
+      0.49890173410404626,
+      0.559322033898305
+    ],
+    "mask": false
+  },
+  "desk": {
+    "source": 56,
+    "pack": "panels-03.zip",
+    "eye": [
+      0.5394375,
+      0.38461538461538464
+    ],
+    "mask": false
+  },
+  "devil": {
+    "source": 44,
+    "pack": "panels-03.zip",
+    "eye": [
+      0.409901768172888,
+      0.4456900212314226
+    ],
+    "mask": false
+  },
+  "direct": {
+    "source": 86,
+    "pack": "panels-03.zip",
+    "eye": [
+      0.5554054054054055,
+      0.44954128440366975
+    ],
+    "mask": false
+  },
+  "distant": {
+    "source": 98,
+    "pack": "panels-03.zip",
+    "eye": [
+      0.46849740932642486,
+      0.17647058823529413
+    ],
+    "mask": false
+  },
+  "door": {
+    "source": 8,
+    "pack": "panels-03.zip",
+    "eye": [
+      0.49393939393939384,
+      0.17075378594521015
+    ],
+    "mask": true
+  },
+  "doubt": {
+    "source": 68,
+    "pack": "panels-03.zip",
+    "eye": [
+      0.44,
+      0.40458015267175573
+    ],
+    "mask": true
+  },
+  "down": {
+    "source": 33,
+    "pack": "panels-03.zip",
+    "eye": [
+      0.4624113475177305,
+      0.6260262008733625
+    ],
+    "mask": false
+  },
+  "dream": {
+    "source": 13,
+    "pack": "panels-03.zip",
+    "eye": [
+      0.3824909747292418,
+      0.5742056074766356
+    ],
+    "mask": false
+  },
+  "duo": {
+    "source": 100,
+    "pack": "panels-03.zip",
+    "eye": [
+      0.5975964391691395,
+      0.4728682170542636
+    ],
+    "mask": true
+  },
+  "echo": {
+    "source": 13,
+    "pack": "panels-03.zip",
+    "eye": [
+      0.6039578947368421,
+      0.4564058795637743
+    ],
+    "mask": false
+  },
+  "eclipse": {
+    "source": 45,
+    "pack": "panels-03.zip",
+    "eye": [
+      0.5319159456118665,
+      0.4022258592471359
+    ],
+    "mask": false
+  },
+  "emptyroom": {
+    "source": 24,
+    "pack": "panels-03.zip",
+    "eye": [
+      0.5602193784277879,
+      0.4812725958062184
+    ],
+    "mask": false
+  },
+  "eye": {
+    "source": 69,
+    "pack": "panels-04.zip",
+    "eye": [
+      0.5077992277992278,
+      0.43902439024390244
+    ],
+    "mask": false
+  },
+  "face": {
+    "source": 14,
+    "pack": "panels-04.zip",
+    "eye": [
+      0.482112676056338,
+      0.5045797101449275
+    ],
+    "mask": false
+  },
+  "fall": {
+    "source": 30,
+    "pack": "panels-04.zip",
+    "eye": [
+      0.7409090909090907,
+      0.09448673587081892
+    ],
+    "mask": true
+  },
+  "fall2": {
+    "source": 30,
+    "pack": "panels-04.zip",
+    "eye": [
+      0.554051593323217,
+      0.35882610600087606
+    ],
+    "mask": false
+  },
+  "falling": {
+    "source": 70,
+    "pack": "panels-04.zip",
+    "eye": [
+      0.3995833333333334,
+      0.4074074074074074
+    ],
+    "mask": false
+  },
+  "field": {
+    "source": 7,
+    "pack": "panels-04.zip",
+    "eye": [
+      0.48296296296296287,
+      0.48269360269360273
+    ],
+    "mask": false
+  },
+  "flash": {
+    "source": 75,
+    "pack": "panels-04.zip",
+    "eye": [
+      0.7772115384615385,
+      0.3445378151260504
+    ],
+    "mask": false
+  },
+  "flock": {
+    "source": 101,
+    "pack": "panels-04.zip",
+    "eye": [
+      0.41100000000000003,
+      0.27049180327868855
+    ],
+    "mask": false
+  },
+  "flying": {
+    "source": 70,
+    "pack": "panels-04.zip",
+    "eye": [
+      0.32932692307692313,
+      0.49056603773584906
+    ],
+    "mask": false
+  },
+  "friends": {
+    "source": 102,
+    "pack": "panels-04.zip",
+    "eye": [
+      0.4004615384615385,
+      0.35353535353535354
+    ],
+    "mask": false
+  },
+  "gaze": {
+    "source": 8,
+    "pack": "panels-04.zip",
+    "eye": [
+      0.44418491484184913,
+      0.5496511003757382
+    ],
+    "mask": false
+  },
+  "glance": {
+    "source": 90,
+    "pack": "panels-04.zip",
+    "eye": [
+      0.4859797297297298,
+      0.39705882352941174
+    ],
+    "mask": false
+  },
+  "grace": {
+    "source": 2,
+    "pack": "panels-04.zip",
+    "eye": [
+      0.3331386861313868,
+      0.26843014596365805
+    ],
+    "mask": false
+  },
+  "grasp": {
+    "source": 53,
+    "pack": "panels-04.zip",
+    "eye": [
+      0.6839160839160839,
+      0.49875190258751906
+    ],
+    "mask": false
+  },
+  "grip": {
+    "source": 29,
+    "pack": "panels-04.zip",
+    "eye": [
+      0.3738532110091743,
+      0.03505348737697903
+    ],
+    "mask": false
+  },
+  "gun": {
+    "source": 44,
+    "pack": "panels-05.zip",
+    "eye": [
+      0.4754735959765298,
+      0.31333333333333335
+    ],
+    "mask": true
+  },
+  "hair": {
+    "source": 43,
+    "pack": "panels-05.zip",
+    "eye": [
+      0.5068067226890756,
+      0.3870236220472441
+    ],
+    "mask": false
+  },
+  "hand": {
+    "source": 87,
+    "pack": "panels-05.zip",
+    "eye": [
+      0.6344295302013423,
+      0.3310810810810811
+    ],
+    "mask": true
+  },
+  "handrail": {
+    "source": 30,
+    "pack": "panels-05.zip",
+    "eye": [
+      0.5509859154929577,
+      0.6809427609427611
+    ],
+    "mask": false
+  },
+  "hands": {
+    "source": 24,
+    "pack": "panels-05.zip",
+    "eye": [
+      0.46862499999999996,
+      0.5516498316498317
+    ],
+    "mask": false
+  },
+  "happy": {
+    "source": 59,
+    "pack": "panels-05.zip",
+    "eye": [
+      0.4628378378378379,
+      0.5205479452054794
+    ],
+    "mask": false
+  },
+  "hard": {
+    "source": 41,
+    "pack": "panels-05.zip",
+    "eye": [
+      0.5994193548387097,
+      0.3592982456140351
+    ],
+    "mask": false
+  },
+  "hesitate": {
+    "source": 18,
+    "pack": "panels-05.zip",
+    "eye": [
+      0.5216,
+      0.4292215568862276
+    ],
+    "mask": false
+  },
+  "hold": {
+    "source": 58,
+    "pack": "panels-05.zip",
+    "eye": [
+      0.49986486486486487,
+      0.4027777777777778
+    ],
+    "mask": false
+  },
+  "hug": {
+    "source": 58,
+    "pack": "panels-05.zip",
+    "eye": [
+      0.48520833333333335,
+      0.42528735632183906
+    ],
+    "mask": false
+  },
+  "intent": {
+    "source": 40,
+    "pack": "panels-05.zip",
+    "eye": [
+      0.5326797385620915,
+      0.43406551059730253
+    ],
+    "mask": false
+  },
+  "iris": {
+    "source": 52,
+    "pack": "panels-05.zip",
+    "eye": [
+      0.526326194398682,
+      0.5513846153846155
+    ],
+    "mask": false
+  },
+  "join": {
+    "source": 83,
+    "pack": "panels-05.zip",
+    "eye": [
+      0.6985835694050992,
+      0.37037037037037035
+    ],
+    "mask": false
+  },
+  "kneel": {
+    "source": 61,
+    "pack": "panels-05.zip",
+    "eye": [
+      0.38112781954887226,
+      0.31645569620253167
+    ],
+    "mask": false
+  },
+  "laugh": {
+    "source": 59,
+    "pack": "panels-05.zip",
+    "eye": [
+      0.44615131578947376,
+      0.3111111111111111
+    ],
+    "mask": true
+  },
+  "laugh2": {
+    "source": 59,
+    "pack": "panels-06.zip",
+    "eye": [
+      0.49074626865671644,
+      0.277992277992278
+    ],
+    "mask": true
+  },
+  "left": {
+    "source": 100,
+    "pack": "panels-06.zip",
+    "eye": [
+      0.643304347826087,
+      0.36885245901639346
+    ],
+    "mask": false
+  },
+  "lips": {
+    "source": 75,
+    "pack": "panels-06.zip",
+    "eye": [
+      0.4659109311740891,
+      0.36363636363636365
+    ],
+    "mask": false
+  },
+  "listen": {
+    "source": 89,
+    "pack": "panels-06.zip",
+    "eye": [
+      0.5093589743589744,
+      0.3170731707317073
+    ],
+    "mask": false
+  },
+  "listen2": {
+    "source": 99,
+    "pack": "panels-06.zip",
+    "eye": [
+      0.8190217391304349,
+      0.4339622641509434
+    ],
+    "mask": false
+  },
+  "look": {
+    "source": 54,
+    "pack": "panels-06.zip",
+    "eye": [
+      0.5653968253968255,
+      0.6319444444444444
+    ],
+    "mask": false
+  },
+  "lower": {
+    "source": 33,
+    "pack": "panels-06.zip",
+    "eye": [
+      0.5113725490196078,
+      0.4022857142857143
+    ],
+    "mask": false
+  },
+  "mind": {
+    "source": 98,
+    "pack": "panels-06.zip",
+    "eye": [
+      0.5007106598984772,
+      0.336
+    ],
+    "mask": false
+  },
+  "mirror": {
+    "source": 14,
+    "pack": "panels-06.zip",
+    "eye": [
+      0.4717800289435601,
+      0.4764921700223714
+    ],
+    "mask": true
+  },
+  "moonlit": {
+    "source": 26,
+    "pack": "panels-06.zip",
+    "eye": [
+      0.4056888888888889,
+      0.31465597862391453
+    ],
+    "mask": false
+  },
+  "motion": {
+    "source": 78,
+    "pack": "panels-06.zip",
+    "eye": [
+      0.6279166666666667,
+      0.19736842105263158
+    ],
+    "mask": false
+  },
+  "nightface": {
+    "source": 12,
+    "pack": "panels-06.zip",
+    "eye": [
+      0.5951867219917012,
+      0.4213991769547325
+    ],
+    "mask": false
+  },
+  "noise": {
+    "source": 62,
+    "pack": "panels-06.zip",
+    "eye": [
+      0.33885638297872345,
+      0.4714285714285714
+    ],
+    "mask": false
+  },
+  "oath": {
+    "source": 53,
+    "pack": "panels-06.zip",
+    "eye": [
+      0.4346666666666666,
+      0.4024454148471616
+    ],
+    "mask": false
+  },
+  "ocean": {
+    "source": 40,
+    "pack": "panels-06.zip",
+    "eye": [
+      0.4074999999999999,
+      0.5411382113821138
+    ],
+    "mask": false
+  },
+  "oppose": {
+    "source": 96,
+    "pack": "panels-07.zip",
+    "eye": [
+      0.5360869565217391,
+      0.4098360655737705
+    ],
+    "mask": false
+  },
+  "pair": {
+    "source": 100,
+    "pack": "panels-07.zip",
+    "eye": [
+      0.5196551724137932,
+      0.448
+    ],
+    "mask": false
+  },
+  "palm": {
+    "source": 86,
+    "pack": "panels-07.zip",
+    "eye": [
+      0.5802352941176471,
+      0.3877551020408163
+    ],
+    "mask": false
+  },
+  "part": {
+    "source": 19,
+    "pack": "panels-07.zip",
+    "eye": [
+      0.47941176470588226,
+      0.3330081300813008
+    ],
+    "mask": false
+  },
+  "pillow": {
+    "source": 11,
+    "pack": "panels-07.zip",
+    "eye": [
+      0.51693094629156,
+      0.5169016536118365
+    ],
+    "mask": false
+  },
+  "pin": {
+    "source": 14,
+    "pack": "panels-07.zip",
+    "eye": [
+      0.392986301369863,
+      0.28563458856345886
+    ],
+    "mask": false
+  },
+  "prayer": {
+    "source": 8,
+    "pack": "panels-07.zip",
+    "eye": [
+      0.42455813953488375,
+      0.5331845653184566
+    ],
+    "mask": false
+  },
+  "profile": {
+    "source": 17,
+    "pack": "panels-07.zip",
+    "eye": [
+      0.4990617283950617,
+      0.4570153417015342
+    ],
+    "mask": false
+  },
+  "punch": {
+    "source": 51,
+    "pack": "panels-07.zip",
+    "eye": [
+      0.6319870759289176,
+      0.38415005861664714
+    ],
+    "mask": false
+  },
+  "quarrel": {
+    "source": 21,
+    "pack": "panels-07.zip",
+    "eye": [
+      0.43355498721227614,
+      0.43690666666666667
+    ],
+    "mask": false
+  },
+  "quiet": {
+    "source": 99,
+    "pack": "panels-07.zip",
+    "eye": [
+      0.5719417475728156,
+      0.3333333333333333
+    ],
+    "mask": false
+  },
+  "rage": {
+    "source": 42,
+    "pack": "panels-07.zip",
+    "eye": [
+      0.533021897810219,
+      0.8493018372703413
+    ],
+    "mask": false
+  },
+  "reach": {
+    "source": 29,
+    "pack": "panels-07.zip",
+    "eye": [
+      0.36130982367758185,
+      0.20019550342130987
+    ],
+    "mask": false
+  },
+  "reluctant": {
+    "source": 91,
+    "pack": "panels-07.zip",
+    "eye": [
+      0.4219391634980989,
+      0.5238095238095238
+    ],
+    "mask": false
+  },
+  "repose": {
+    "source": 13,
+    "pack": "panels-07.zip",
+    "eye": [
+      0.5727027027027026,
+      0.536513098464318
+    ],
+    "mask": false
+  },
+  "rest": {
+    "source": 62,
+    "pack": "panels-08.zip",
+    "eye": [
+      0.4585080645161291,
+      0.4
+    ],
+    "mask": false
+  },
+  "reveal": {
+    "source": 81,
+    "pack": "panels-08.zip",
+    "eye": [
+      0.5360869565217392,
+      0.6666666666666666
+    ],
+    "mask": false
+  },
+  "ribbon": {
+    "source": 99,
+    "pack": "panels-08.zip",
+    "eye": [
+      0.4788349514563107,
+      0.4954954954954955
+    ],
+    "mask": false
+  },
+  "right": {
+    "source": 100,
+    "pack": "panels-08.zip",
+    "eye": [
+      0.6073195876288661,
+      0.47540983606557374
+    ],
+    "mask": false
+  },
+  "rise": {
+    "source": 73,
+    "pack": "panels-08.zip",
+    "eye": [
+      0.5276351351351352,
+      0.42276422764227645
+    ],
+    "mask": false
+  },
+  "roar": {
+    "source": 51,
+    "pack": "panels-08.zip",
+    "eye": [
+      0.5652419354838709,
+      0.27151515151515154
+    ],
+    "mask": false
+  },
+  "roof": {
+    "source": 30,
+    "pack": "panels-08.zip",
+    "eye": [
+      0.732338642078793,
+      0.5754829645240604
+    ],
+    "mask": false
+  },
+  "room": {
+    "source": 64,
+    "pack": "panels-08.zip",
+    "eye": [
+      0.5444871794871795,
+      0.23853211009174313
+    ],
+    "mask": false
+  },
+  "ruins": {
+    "source": 81,
+    "pack": "panels-08.zip",
+    "eye": [
+      0.2686274509803922,
+      0.5081967213114754
+    ],
+    "mask": false
+  },
+  "rush": {
+    "source": 50,
+    "pack": "panels-08.zip",
+    "eye": [
+      0.5139854014598539,
+      0.4039852892009362
+    ],
+    "mask": false
+  },
+  "say": {
+    "source": 41,
+    "pack": "panels-08.zip",
+    "eye": [
+      0.5569849246231156,
+      0.46864988558352405
+    ],
+    "mask": false
+  },
+  "scar": {
+    "source": 92,
+    "pack": "panels-08.zip",
+    "eye": [
+      0.643304347826087,
+      0.3793103448275862
+    ],
+    "mask": false
+  },
+  "school": {
+    "source": 9,
+    "pack": "panels-08.zip",
+    "eye": [
+      0.48520930232558135,
+      0.43343915343915346
+    ],
+    "mask": false
+  },
+  "schoolfront": {
+    "source": 90,
+    "pack": "panels-08.zip",
+    "eye": [
+      0.48020618556701034,
+      0.4583333333333333
+    ],
+    "mask": false
+  },
+  "schoolyard": {
+    "source": 56,
+    "pack": "panels-08.zip",
+    "eye": [
+      0.5604545454545454,
+      0.4
+    ],
+    "mask": false
+  },
+  "scream": {
+    "source": 51,
+    "pack": "panels-09.zip",
+    "eye": [
+      0.5489734717416378,
+      0.39564453811029154
+    ],
+    "mask": false
+  },
+  "seat": {
+    "source": 82,
+    "pack": "panels-09.zip",
+    "eye": [
+      0.38017500000000004,
+      0.13793103448275862
+    ],
+    "mask": true
+  },
+  "shadow": {
+    "source": 45,
+    "pack": "panels-09.zip",
+    "eye": [
+      0.550125,
+      0.303804537521815
+    ],
+    "mask": false
+  },
+  "shh": {
+    "source": 85,
+    "pack": "panels-09.zip",
+    "eye": [
+      0.3573913043478261,
+      0.43373493975903615
+    ],
+    "mask": false
+  },
+  "shot": {
+    "source": 8,
+    "pack": "panels-09.zip",
+    "eye": [
+      0.37786363636363635,
+      0.28989954337899543
+    ],
+    "mask": true
+  },
+  "shut": {
+    "source": 85,
+    "pack": "panels-09.zip",
+    "eye": [
+      0.5251105651105652,
+      0.35714285714285715
+    ],
+    "mask": false
+  },
+  "sight": {
+    "source": 42,
+    "pack": "panels-09.zip",
+    "eye": [
+      0.5563733333333333,
+      0.5805669599217987
+    ],
+    "mask": false
+  },
+  "silence": {
+    "source": 99,
+    "pack": "panels-09.zip",
+    "eye": [
+      0.5828727272727273,
+      0.3387096774193548
+    ],
+    "mask": false
+  },
+  "silent": {
+    "source": 19,
+    "pack": "panels-09.zip",
+    "eye": [
+      0.4111711711711712,
+      0.4818823529411765
+    ],
+    "mask": false
+  },
+  "sill": {
+    "source": 63,
+    "pack": "panels-09.zip",
+    "eye": [
+      0.5110880829015545,
+      0.3728813559322034
+    ],
+    "mask": false
+  },
+  "sky": {
+    "source": 55,
+    "pack": "panels-09.zip",
+    "eye": [
+      0.4272474377745242,
+      0.36904761904761907
+    ],
+    "mask": false
+  },
+  "skyline": {
+    "source": 9,
+    "pack": "panels-09.zip",
+    "eye": [
+      0.5892868988391377,
+      0.35147194719471947
+    ],
+    "mask": false
+  },
+  "slant": {
+    "source": 43,
+    "pack": "panels-09.zip",
+    "eye": [
+      0.5850295159386069,
+      0.23019318580962417
+    ],
+    "mask": true
+  },
+  "sleep": {
+    "source": 62,
+    "pack": "panels-09.zip",
+    "eye": [
+      0.43517647058823533,
+      0.3548387096774194
+    ],
+    "mask": false
+  },
+  "small": {
+    "source": 28,
+    "pack": "panels-09.zip",
+    "eye": [
+      0.5192920353982301,
+      0.2657202823888571
+    ],
+    "mask": false
+  },
+  "smile": {
+    "source": 26,
+    "pack": "panels-10.zip",
+    "eye": [
+      0.5297499999999999,
+      0.4735260115606937
+    ],
+    "mask": false
+  },
+  "splash": {
+    "source": 68,
+    "pack": "panels-10.zip",
+    "eye": [
+      0.44118644067796614,
+      0.38028169014084506
+    ],
+    "mask": false
+  },
+  "stairs": {
+    "source": 10,
+    "pack": "panels-10.zip",
+    "eye": [
+      0.5969014084507042,
+      0.46704675028506276
+    ],
+    "mask": false
+  },
+  "stand": {
+    "source": 53,
+    "pack": "panels-10.zip",
+    "eye": [
+      0.4425339366515837,
+      0.37118991331757295
+    ],
+    "mask": false
+  },
+  "stare": {
+    "source": 87,
+    "pack": "panels-10.zip",
+    "eye": [
+      0.4288695652173914,
+      0.5
+    ],
+    "mask": false
+  },
+  "street": {
+    "source": 87,
+    "pack": "panels-10.zip",
+    "eye": [
+      0.6262857142857143,
+      0.2898550724637681
+    ],
+    "mask": false
+  },
+  "strike": {
+    "source": 77,
+    "pack": "panels-10.zip",
+    "eye": [
+      0.3658753709198813,
+      0.3627450980392157
+    ],
+    "mask": false
+  },
+  "stumble": {
+    "source": 61,
+    "pack": "panels-10.zip",
+    "eye": [
+      0.42685459940652826,
+      0.4065040650406504
+    ],
+    "mask": false
+  },
+  "swap": {
+    "source": 92,
+    "pack": "panels-10.zip",
+    "eye": [
+      0.6557264957264958,
+      0.40789473684210525
+    ],
+    "mask": true
+  },
+  "sword": {
+    "source": 75,
+    "pack": "panels-10.zip",
+    "eye": [
+      0.5299426934097422,
+      0.37037037037037035
+    ],
+    "mask": false
+  },
+  "tears": {
+    "source": 32,
+    "pack": "panels-10.zip",
+    "eye": [
+      0.39489690721649484,
+      0.5098755186721993
+    ],
+    "mask": true
+  },
+  "together": {
+    "source": 92,
+    "pack": "panels-10.zip",
+    "eye": [
+      0.5914985163204748,
+      0.3972602739726027
+    ],
+    "mask": false
+  },
+  "turn": {
+    "source": 20,
+    "pack": "panels-10.zip",
+    "eye": [
+      0.2532038834951456,
+      0.30117647058823527
+    ],
+    "mask": true
+  },
+  "twilight": {
+    "source": 87,
+    "pack": "panels-10.zip",
+    "eye": [
+      0.3868235294117648,
+      0.46078431372549017
+    ],
+    "mask": false
+  },
+  "uniform": {
+    "source": 57,
+    "pack": "panels-10.zip",
+    "eye": [
+      0.5303225806451614,
+      0.45569620253164556
+    ],
+    "mask": false
+  },
+  "up": {
+    "source": 9,
+    "pack": "panels-11.zip",
+    "eye": [
+      0.5199999999999999,
+      0.4061632341723875
+    ],
+    "mask": false
+  },
+  "vow": {
+    "source": 84,
+    "pack": "panels-11.zip",
+    "eye": [
+      0.49365921787709505,
+      0.4166666666666667
+    ],
+    "mask": false
+  },
+  "walk": {
+    "source": 88,
+    "pack": "panels-11.zip",
+    "eye": [
+      0.4389320388349515,
+      0.38095238095238093
+    ],
+    "mask": false
+  },
+  "wall": {
+    "source": 6,
+    "pack": "panels-11.zip",
+    "eye": [
+      0.6061306532663316,
+      0.3447240618101545
+    ],
+    "mask": false
+  },
+  "war": {
+    "source": 80,
+    "pack": "panels-11.zip",
+    "eye": [
+      0.5677628361858191,
+      0.14046822742474915
+    ],
+    "mask": false
+  },
+  "warface": {
+    "source": 40,
+    "pack": "panels-11.zip",
+    "eye": [
+      0.4781333333333333,
+      0.44366177498252973
+    ],
+    "mask": false
+  },
+  "warrior": {
+    "source": 75,
+    "pack": "panels-11.zip",
+    "eye": [
+      0.5209859154929578,
+      0.4625
+    ],
+    "mask": false
+  },
+  "watch": {
+    "source": 84,
+    "pack": "panels-11.zip",
+    "eye": [
+      0.2859130434782609,
+      0.45454545454545453
+    ],
+    "mask": false
+  },
+  "window": {
+    "source": 36,
+    "pack": "panels-11.zip",
+    "eye": [
+      0.31047619047619046,
+      0.18589045383411582
+    ],
+    "mask": true
+  },
+  "windowtight": {
+    "source": 36,
+    "pack": "panels-11.zip",
+    "eye": [
+      0.29457831325301204,
+      0.1909096753455481
+    ],
+    "mask": true
+  },
+  "wire": {
+    "source": 63,
+    "pack": "panels-11.zip",
+    "eye": [
+      0.40615044247787613,
+      0.6440677966101694
+    ],
+    "mask": false
+  },
+  "wound": {
+    "source": 34,
+    "pack": "panels-11.zip",
+    "eye": [
+      0.2514769520225776,
+      0.3359880686055183
+    ],
+    "mask": true
+  },
+  "yeye": {
+    "source": 83,
+    "pack": "panels-11.zip",
+    "eye": [
+      0.48520833333333335,
+      0.4788732394366197
+    ],
+    "mask": false
+  }
+}

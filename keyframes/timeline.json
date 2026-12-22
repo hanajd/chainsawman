@@ -1,0 +1,1197 @@
+{
+  "0": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "17": {
+    "effect": "f",
+    "assets": [
+      "iris"
+    ],
+    "palette": "n",
+    "side": 0,
+    "text": "",
+    "zoom": 1
+  },
+  "27": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "73": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "110": {
+    "effect": "h",
+    "assets": [
+      "sleep"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "148": {
+    "effect": "w",
+    "assets": [
+      "wall",
+      "crane"
+    ],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "260": {
+    "effect": "2",
+    "assets": [
+      "direct",
+      "face"
+    ],
+    "palette": "n",
+    "side": 0,
+    "text": "夜朝",
+    "zoom": 1.0
+  },
+  "298": {
+    "effect": "2",
+    "assets": [
+      "date",
+      "hair"
+    ],
+    "palette": "b",
+    "side": 0,
+    "text": "神魔",
+    "zoom": 1.0
+  },
+  "363": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "400": {
+    "effect": "s",
+    "assets": [
+      "strike"
+    ],
+    "palette": "r",
+    "side": 0,
+    "text": "夜",
+    "zoom": 1.0
+  },
+  "409": {
+    "effect": "s",
+    "assets": [
+      "profile"
+    ],
+    "palette": "b",
+    "side": 0,
+    "text": "朝",
+    "zoom": 1.0
+  },
+  "428": {
+    "effect": "s",
+    "assets": [
+      "schoolfront"
+    ],
+    "palette": "b",
+    "side": 0,
+    "text": "神",
+    "zoom": 1.0
+  },
+  "437": {
+    "effect": "s",
+    "assets": [
+      "warface"
+    ],
+    "palette": "n",
+    "side": 0,
+    "text": "魔",
+    "zoom": 1.0
+  },
+  "419": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "447": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "465": {
+    "effect": "w",
+    "assets": [
+      "stairs",
+      "street"
+    ],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "535": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "922": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "1076": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "1112": {
+    "effect": "h",
+    "assets": [
+      "glance"
+    ],
+    "palette": "n",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "1204": {
+    "effect": "f",
+    "assets": [
+      "falling"
+    ],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1
+  },
+  "1213": {
+    "effect": "f",
+    "assets": [
+      "flying"
+    ],
+    "palette": "n",
+    "side": 0,
+    "text": "",
+    "zoom": 1
+  },
+  "1222": {
+    "effect": "f",
+    "assets": [
+      "aeye"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "",
+    "zoom": 1
+  },
+  "1231": {
+    "effect": "f",
+    "assets": [
+      "yeye"
+    ],
+    "palette": "r",
+    "side": 0,
+    "text": "",
+    "zoom": 1
+  },
+  "1464": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "1638": {
+    "effect": "s",
+    "assets": [
+      "date"
+    ],
+    "palette": "b",
+    "side": 1,
+    "text": "神",
+    "zoom": 1.0
+  },
+  "1916": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "2193": {
+    "effect": "s",
+    "assets": [
+      "motion"
+    ],
+    "palette": "r",
+    "side": 0,
+    "text": "夜",
+    "zoom": 1.0
+  },
+  "2231": {
+    "effect": "s",
+    "assets": [
+      "ribbon"
+    ],
+    "palette": "b",
+    "side": 1,
+    "text": "朝",
+    "zoom": 1.0
+  },
+  "2343": {
+    "effect": "f",
+    "assets": [
+      "alarm"
+    ],
+    "palette": "r",
+    "side": 0,
+    "text": "",
+    "zoom": 1
+  },
+  "2352": {
+    "effect": "f",
+    "assets": [
+      "answer"
+    ],
+    "palette": "b",
+    "side": 0,
+    "text": "",
+    "zoom": 1
+  },
+  "2361": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "2710": {
+    "effect": "f",
+    "assets": [
+      "aeye"
+    ],
+    "palette": "n",
+    "side": 0,
+    "text": "目",
+    "zoom": 1
+  },
+  "2875": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "2991": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "3248": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "3434": {
+    "effect": "s",
+    "assets": [
+      "warrior"
+    ],
+    "palette": "r",
+    "side": 0,
+    "text": "悪魔",
+    "zoom": 1.0
+  },
+  "3912": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "4492": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "4627": {
+    "effect": "s",
+    "assets": [
+      "grace"
+    ],
+    "palette": "b",
+    "side": 1,
+    "text": "神",
+    "zoom": 1.0
+  },
+  "4646": {
+    "effect": "f",
+    "assets": [
+      "listen"
+    ],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1
+  },
+  "4652": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "4795": {
+    "effect": "2",
+    "assets": [
+      "prayer",
+      "happy"
+    ],
+    "palette": "b",
+    "side": 0,
+    "text": "神愛",
+    "zoom": 1.0
+  },
+  "4905": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "5226": {
+    "effect": "s",
+    "assets": [
+      "direct"
+    ],
+    "palette": "r",
+    "side": 0,
+    "text": "悪魔",
+    "zoom": 1.0
+  },
+  "5244": {
+    "effect": "f",
+    "assets": [
+      "sight"
+    ],
+    "palette": "n",
+    "side": 0,
+    "text": "",
+    "zoom": 1
+  },
+  "5250": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "5394": {
+    "effect": "2",
+    "assets": [
+      "challenge",
+      "sight"
+    ],
+    "palette": "r",
+    "side": 0,
+    "text": "悪命",
+    "zoom": 1.0
+  },
+  "5703": {
+    "effect": "2",
+    "assets": [
+      "aeye",
+      "yeye"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "5741": {
+    "effect": "f",
+    "assets": [
+      "vow"
+    ],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1
+  },
+  "5817": {
+    "effect": "w",
+    "assets": [
+      "back",
+      "school"
+    ],
+    "palette": "b",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "5854": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "5929": {
+    "effect": "w",
+    "assets": [
+      "uniform",
+      "hesitate"
+    ],
+    "palette": "b",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "6004": {
+    "effect": "w",
+    "assets": [
+      "grasp",
+      "brink2"
+    ],
+    "palette": "r",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "6078": {
+    "effect": "s",
+    "assets": [
+      "reveal"
+    ],
+    "palette": "r",
+    "side": 0,
+    "text": "夜",
+    "zoom": 1.0
+  },
+  "6087": {
+    "effect": "s",
+    "assets": [
+      "quiet"
+    ],
+    "palette": "b",
+    "side": 0,
+    "text": "朝",
+    "zoom": 1.0
+  },
+  "6097": {
+    "effect": "s",
+    "assets": [
+      "mirror"
+    ],
+    "palette": "b",
+    "side": 0,
+    "text": "神",
+    "zoom": 1.0
+  },
+  "6107": {
+    "effect": "s",
+    "assets": [
+      "sword"
+    ],
+    "palette": "r",
+    "side": 0,
+    "text": "魔",
+    "zoom": 1.0
+  },
+  "6116": {
+    "effect": "s",
+    "assets": [
+      "hug"
+    ],
+    "palette": "g",
+    "side": 0,
+    "text": "愛",
+    "zoom": 1.0
+  },
+  "6126": {
+    "effect": "s",
+    "assets": [
+      "iris"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "命",
+    "zoom": 1.0
+  },
+  "6135": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "6285": {
+    "effect": "o",
+    "assets": [],
+    "palette": "p",
+    "side": 0,
+    "text": "",
+    "zoom": 1.0
+  },
+  "35": {
+    "effect": "lens",
+    "assets": [
+      "eye",
+      "nightface"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "夜",
+    "zoom": 1.0
+  },
+  "185": {
+    "effect": "lens",
+    "assets": [
+      "repose",
+      "close"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "夜",
+    "zoom": 1.0
+  },
+  "335": {
+    "effect": "letter",
+    "assets": [
+      "pair"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "愛命",
+    "zoom": 1.0
+  },
+  "600": {
+    "effect": "lens",
+    "assets": [
+      "chair",
+      "devil"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "夜",
+    "zoom": 1.0
+  },
+  "634": {
+    "effect": "doorway",
+    "assets": [
+      "distant",
+      "sleep"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "孤独",
+    "zoom": 1.0
+  },
+  "697": {
+    "effect": "day",
+    "assets": [
+      "window"
+    ],
+    "palette": "i",
+    "side": 1,
+    "text": "朝",
+    "zoom": 1.0
+  },
+  "774": {
+    "effect": "loop",
+    "assets": [
+      "sky"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "同",
+    "zoom": 1.0
+  },
+  "838": {
+    "effect": "fold",
+    "assets": [
+      "palm",
+      "book"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "手",
+    "zoom": 1.0
+  },
+  "935": {
+    "effect": "shutter",
+    "assets": [
+      "awake"
+    ],
+    "palette": "i",
+    "side": 1,
+    "text": "時",
+    "zoom": 1.0
+  },
+  "999": {
+    "effect": "doorway",
+    "assets": [
+      "room"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "静寂",
+    "zoom": 1.0
+  },
+  "1150": {
+    "effect": "break",
+    "assets": [
+      "corridor"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "終",
+    "zoom": 1.0
+  },
+  "1239": {
+    "effect": "echo",
+    "assets": [
+      "face",
+      "nightface"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "子",
+    "zoom": 1.0
+  },
+  "1314": {
+    "effect": "twins",
+    "assets": [
+      "watch",
+      "scar"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "不安",
+    "zoom": 1.0
+  },
+  "1388": {
+    "effect": "mouth",
+    "assets": [
+      "shh",
+      "lips"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "笑",
+    "zoom": 1.0
+  },
+  "1525": {
+    "effect": "idol",
+    "assets": [
+      "mirror",
+      "gaze"
+    ],
+    "palette": "i",
+    "side": 1,
+    "text": "神",
+    "zoom": 1.0
+  },
+  "3321": {
+    "effect": "idol",
+    "assets": [
+      "slant",
+      "devil"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "魔",
+    "zoom": 1.0
+  },
+  "4514": {
+    "effect": "idol",
+    "assets": [
+      "grace"
+    ],
+    "palette": "i",
+    "side": 1,
+    "text": "神",
+    "zoom": 1.0
+  },
+  "5112": {
+    "effect": "idol",
+    "assets": [
+      "blast",
+      "challenge"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "魔",
+    "zoom": 1.0
+  },
+  "1675": {
+    "effect": "city",
+    "assets": [
+      "shot",
+      "wall"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "界",
+    "zoom": 1.0
+  },
+  "1825": {
+    "effect": "memory",
+    "assets": [
+      "cat",
+      "book",
+      "cathead"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "愛",
+    "zoom": 1.0
+  },
+  "1956": {
+    "effect": "vacancy",
+    "assets": [
+      "alone"
+    ],
+    "palette": "i",
+    "side": 1,
+    "text": "空",
+    "zoom": 1.0
+  },
+  "2056": {
+    "effect": "empty",
+    "assets": [
+      "emptyroom"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "空",
+    "zoom": 1.0
+  },
+  "2117": {
+    "effect": "kaleido",
+    "assets": [
+      "sight"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "夜",
+    "zoom": 1.0
+  },
+  "2268": {
+    "effect": "kaleido",
+    "assets": [
+      "schoolfront"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "朝",
+    "zoom": 1.0
+  },
+  "2430": {
+    "effect": "bloom",
+    "assets": [
+      "schoolyard"
+    ],
+    "palette": "i",
+    "side": 1,
+    "text": "花",
+    "zoom": 1.0
+  },
+  "2493": {
+    "effect": "bloom",
+    "assets": [
+      "stumble"
+    ],
+    "palette": "i",
+    "side": 1,
+    "text": "種",
+    "zoom": 1.0
+  },
+  "2566": {
+    "effect": "bloom",
+    "assets": [
+      "kneel"
+    ],
+    "palette": "i",
+    "side": 1,
+    "text": "枯",
+    "zoom": 1.0
+  },
+  "2630": {
+    "effect": "twins",
+    "assets": [
+      "look",
+      "silence",
+      "aeye",
+      "yeye"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "目",
+    "zoom": 1.0
+  },
+  "2727": {
+    "effect": "air",
+    "assets": [
+      "turn"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "風",
+    "zoom": 1.0
+  },
+  "2791": {
+    "effect": "army",
+    "assets": [
+      "ruins",
+      "aftermath",
+      "back"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "悔",
+    "zoom": 1.0
+  },
+  "2904": {
+    "effect": "fold",
+    "assets": [
+      "glance",
+      "sight"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "心",
+    "zoom": 1.0
+  },
+  "2940": {
+    "effect": "holes",
+    "assets": [
+      "doubt"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "穴",
+    "zoom": 1.0
+  },
+  "3030": {
+    "effect": "shutter",
+    "assets": [
+      "wire"
+    ],
+    "palette": "i",
+    "side": 1,
+    "text": "今",
+    "zoom": 1.0
+  },
+  "3104": {
+    "effect": "loop",
+    "assets": [
+      "crowd"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "壊",
+    "zoom": 1.0
+  },
+  "3178": {
+    "effect": "break",
+    "assets": [
+      "roof"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "壊",
+    "zoom": 1.0
+  },
+  "3470": {
+    "effect": "city",
+    "assets": [
+      "blast",
+      "war"
+    ],
+    "palette": "i",
+    "side": 1,
+    "text": "界",
+    "zoom": 1.0
+  },
+  "3621": {
+    "effect": "sandglass",
+    "assets": [
+      "rush"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "命",
+    "zoom": 1.0
+  },
+  "3752": {
+    "effect": "vacancy",
+    "assets": [
+      "window"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "空",
+    "zoom": 1.0
+  },
+  "3852": {
+    "effect": "empty",
+    "assets": [
+      "shadow"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "空",
+    "zoom": 1.0
+  },
+  "3945": {
+    "effect": "loop",
+    "assets": [
+      "aqua"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "時",
+    "zoom": 1.0
+  },
+  "4094": {
+    "effect": "mouth",
+    "assets": [
+      "say",
+      "lips",
+      "lower"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "嘘",
+    "zoom": 1.0
+  },
+  "4242": {
+    "effect": "search",
+    "assets": [
+      "corr",
+      "walk",
+      "ashamed"
+    ],
+    "palette": "i",
+    "side": 1,
+    "text": "探",
+    "zoom": 1.0
+  },
+  "4335": {
+    "effect": "twins",
+    "assets": [
+      "profile",
+      "challenge"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "私",
+    "zoom": 1.0
+  },
+  "4371": {
+    "effect": "holes",
+    "assets": [
+      "reluctant"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "空",
+    "zoom": 1.0
+  },
+  "4436": {
+    "effect": "empty",
+    "assets": [
+      "eclipse"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "空",
+    "zoom": 1.0
+  },
+  "4664": {
+    "effect": "break",
+    "assets": [
+      "skyline"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "界",
+    "zoom": 1.0
+  },
+  "4814": {
+    "effect": "amulet",
+    "assets": [
+      "hold",
+      "catch",
+      "hug"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "愛",
+    "zoom": 1.0
+  },
+  "4945": {
+    "effect": "vacancy",
+    "assets": [
+      "laugh2"
+    ],
+    "palette": "i",
+    "side": 1,
+    "text": "空",
+    "zoom": 1.0
+  },
+  "5045": {
+    "effect": "kaleido",
+    "assets": [
+      "grip"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "空",
+    "zoom": 1.0
+  },
+  "5262": {
+    "effect": "break",
+    "assets": [
+      "chains"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "界",
+    "zoom": 1.0
+  },
+  "5412": {
+    "effect": "sandglass",
+    "assets": [
+      "direct"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "命",
+    "zoom": 1.0
+  },
+  "5543": {
+    "effect": "vacancy",
+    "assets": [
+      "slant"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "空",
+    "zoom": 1.0
+  },
+  "5643": {
+    "effect": "kaleido",
+    "assets": [
+      "chains"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "空",
+    "zoom": 1.0
+  },
+  "5779": {
+    "effect": "shutter",
+    "assets": [
+      "sleep"
+    ],
+    "palette": "i",
+    "side": 1,
+    "text": "夜",
+    "zoom": 1.0
+  },
+  "5966": {
+    "effect": "fold",
+    "assets": [
+      "clasp",
+      "happy"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "愛",
+    "zoom": 1.0
+  },
+  "6041": {
+    "effect": "fold",
+    "assets": [
+      "iris",
+      "alarm"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "命",
+    "zoom": 1.0
+  },
+  "6153": {
+    "effect": "lens",
+    "assets": [
+      "left",
+      "pair"
+    ],
+    "palette": "i",
+    "side": 0,
+    "text": "朝",
+    "zoom": 1.0
+  },
+  "6228": {
+    "effect": "day",
+    "assets": [
+      "window"
+    ],
+    "palette": "i",
+    "side": 1,
+    "text": "朝",
+    "zoom": 1.0
+  }
+}

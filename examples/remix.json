@@ -1,0 +1,8 @@
+[
+ {"mode":"split","assets":["direct","face"],"frames":36,"split":[[0,0.43],[0.35,0.5],[1,0.5]],"effects":[{"name":"invert","end":0.04},{"name":"text","text":"夜","x":160,"y":890,"color":"#bd1030"},{"name":"text","text":"朝","x":1760,"y":890,"color":"#356489"}]},
+ {"mode":"light","assets":["window"],"frames":42,"effects":[{"name":"break","start":0.63}]},
+ {"mode":"kaleido","assets":["pair"],"frames":22},
+ {"mode":"door","assets":["room"],"frames":48,"paper":"#15131b","ink":"#c9b8ad","effects":[{"name":"text","text":"静寂","color":"#ffffff","start":0.75,"size":[[0,88],[1,166]]}]},
+ {"mode":"card","frames":131,"paper":"#15131b","effects":[{"name":"sand"},{"name":"text","vertical":true,"x":1480,"y":270,"text":"命の砂時計","size":135,"color":"#fff2d9"}]},
+ {"mode":"dissolve","assets":["mirror"],"frames":48}
+]
