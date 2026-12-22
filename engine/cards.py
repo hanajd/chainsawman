@@ -243,7 +243,8 @@ for a, b, _ in subs:
         if f not in cuts:
             cuts[f] = cuts[max(k for k in cuts if k < f)]
 keys = sorted(cuts)
-cn = font(47)
+from fonts import chinese_font
+cn = chinese_font(47)
 
 
 def render(f, caption=True):

@@ -28,3 +28,19 @@ def font(n, latin=0):
     raise RuntimeError(
         "Set MAD_FONT to the path of a Japanese CJK .ttf, .otf or .ttc font"
     )
+
+
+def chinese_font(size):
+    # Chinese translations require simplified glyphs absent in many Japanese fonts.
+    choices = [
+        (os.getenv("MAD_CN_FONT", ""), 0),
+        ("/System/Library/Fonts/Supplemental/Songti.ttc", 6),
+        ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc", 2),
+        ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 2),
+        ("C:/Windows/Fonts/simsun.ttc", 0),
+        ("C:/Windows/Fonts/msyh.ttc", 0),
+    ]
+    for path, index in choices:
+        if Path(path).is_file():
+            return ImageFont.truetype(path, size, index=index)
+    return font(size)

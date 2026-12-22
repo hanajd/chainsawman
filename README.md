@@ -2,7 +2,7 @@
 
 **[打开朝与夜在线工作台](https://hanajd.github.io/chainsawman/)** · 桌面 Chrome 或 Edge 推荐，无需下载仓库。
 
-选中下方镜头，从左侧素材库换图，或点击「选择本地文件夹」导入自己的图片。在右侧调整构图、调色、抠图和效果起止时间。默认显示人物。切换到「场景与细节」可找空镜、道具和局部特写，「全部素材」共 178 张。也可以从「原镜头」选择 120 张参考静帧再加工。
+选中下方镜头，从左侧素材库换图，或点击「选择本地文件夹」导入自己的图片。在右侧调整构图、调色、抠图和效果起止时间。默认显示人物。切换到「场景与细节」可找空镜、道具和局部特写，「全部素材」共 178 张。也可以从「原镜头」选择 120 张参考静帧再加工。右侧「中文字幕」开关只影响当前镜头，关闭时保留日文歌词和设计字。
 
 - 本地图片在浏览器中处理，不会自动上传。关闭前请「保存工程」，工程文件包含用到的本地图片，分享前请确认内容。网页工程与命令行配方格式不同。
 - 可导出 PNG 和 1080p、24 帧每秒的无声视频。优先使用 H.264 MP4，回退到 WebM 时请保持页面在前台。
@@ -23,7 +23,7 @@
 
 ![朝与夜的双联、推拉门、画格破碎、目字遮瞳、砂字沙漏与光环](keyframes/duet.jpg)
 
-[178 个素材名与缩略图](assets/gallery.jpg) · [120 张参考帧 ZIP](keyframes/reference.zip) · [按时间找镜头](keyframes/shots.csv) · [查看组合示例](examples/remix.json)
+[178 个素材名与缩略图](assets/gallery.jpg) · [有中文字幕版 ZIP](keyframes/reference.zip) · [无中文字幕版 ZIP](keyframes/clean.zip) · [按时间找镜头](keyframes/shots.csv) · [查看组合示例](examples/remix.json)
 
 ## 先出一张图
 
@@ -82,7 +82,7 @@ Windows PowerShell 用 `py -3.12 -m venv .venv` 和 `.venv\Scripts\Activate.ps1`
 
 查 [shots.csv](keyframes/shots.csv) 的入帧和出帧，例如第二段关门用 `{"mode":"original","range":[999,1076],"frames":77}`，放在 JSON 数组内即可。改 frames 可重定时。原工程支持第 0 至 6331 帧，不含后续暮色片尾、歌曲和最终压片噪点。字体和裁切精度会影响结果。
 
-[时间轴](keyframes/timeline.json) 以入帧为键，记录原始调度。个别特写、遮瞳和神明造型由 cast.py 中的专用分支覆盖。参考帧 ZIP 内文件名为「入帧-取样帧.webp」，尺寸 960 × 540。运行 `python gallery.py` 更新选图表、时间轴和两张九宫格，`python archive.py` 重建参考帧。运行 `python -m unittest discover -s tests` 测试。
+[时间轴](keyframes/timeline.json) 以入帧为键，记录原始调度。个别特写、遮瞳和神明造型由 cast.py 中的专用分支覆盖。参考帧 ZIP 内文件名为「入帧-取样帧.webp」，尺寸 960 × 540。运行 `python gallery.py` 更新选图表、时间轴和两张九宫格，`python archive.py` 重建两套参考帧。简体字缺失时用 `MAD_CN_FONT` 指定支持简体中文的字体路径。运行 `python -m unittest discover -s tests` 测试。
 
 ## 可选高清原图
 

@@ -28,6 +28,11 @@ class TestMad(unittest.TestCase):
 
     def test_reference(self):
         with zipfile.ZipFile(ROOT / "keyframes/reference.zip") as z:
+            with zipfile.ZipFile(ROOT / "keyframes/clean.zip") as clean:
+                self.assertIsNone(clean.testzip())
+                self.assertEqual(clean.namelist(), z.namelist())
+                name = "3321-3377.webp"
+                self.assertNotEqual(clean.read(name), z.read(name))
             self.assertIsNone(z.testzip())
             self.assertEqual(len(z.namelist()), len(c.starts) - 1)
 

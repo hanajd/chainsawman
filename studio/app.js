@@ -66,26 +66,27 @@ function loadImg(url){
  return cache(images,url,im.decode().then(()=>im).catch(()=>{images.delete(url);throw Error('图片无法解码，请使用 JPG、PNG 或 WebP')}),60)
 }
 // Archives built by pack.py and archive.py use ZIP_STORED. No network libraries.
-function unpack(buf){
+function unpack(buf,prefix=''){
  const v=new DataView(buf),decoder=new TextDecoder()
  for(let i=0;i+30<=buf.byteLength&&v.getUint32(i,true)===0x04034b50;){
   const n=v.getUint16(i+26,true),start=i+30+n+v.getUint16(i+28,true),end=start+v.getUint32(i+18,true)
   if(v.getUint16(i+8,true)!==0||end>buf.byteLength)throw Error('素材包格式不匹配')
-  const k=decoder.decode(new Uint8Array(buf,i+30,n))
+  const k=prefix+decoder.decode(new Uint8Array(buf,i+30,n))
   if(!urls.has(k))urls.set(k,URL.createObjectURL(new Blob([buf.slice(start,end)],{type:k.endsWith('png')?'image/png':'image/webp'})))
   i=end
  }
 }
-async function source(k,mask=false){
+async function source(k,mask=false,clean=false){
+ const prefix=clean?'clean/':''
  if(local.has(k))return local.get(k).url
  if(!Object.hasOwn(panels,k)&&!k.startsWith('@'))throw Error('找不到素材 '+k)
- let ref=k.startsWith('@'),name=ref?refs[+k.slice(1)][4]:k+(mask?'.png':'.webp')
+ let ref=k.startsWith('@'),name=ref?prefix+refs[+k.slice(1)][4]:k+(mask?'.png':'.webp')
  if(!urls.has(name)){
   if(demo[name])urls.set(name,'data:image/'+(mask?'png':'webp')+';base64,'+demo[name])
   else{
    if(offline)throw Error('请用 python studio.py 打开完整素材库，或访问在线版')
-   let file=ref?'keyframes/reference.zip':'assets/'+panels[k].pack
-   if(!packs.has(file))packs.set(file,fetch(file+'?v=2').then(r=>{if(!r.ok)throw Error('无法载入 '+file);return r.arrayBuffer()}).then(unpack).catch(e=>{packs.delete(file);throw e}))
+   let file=ref?(clean?'keyframes/clean.zip':'keyframes/reference.zip'):'assets/'+panels[k].pack
+   if(!packs.has(file))packs.set(file,fetch(file+(ref?'?v=5':'?v=2')).then(r=>{if(!r.ok)throw Error('无法载入 '+file);return r.arrayBuffer()}).then(buf=>unpack(buf,prefix)).catch(e=>{packs.delete(file);throw e}))
    await packs.get(file)
   }
  }
@@ -240,7 +241,7 @@ async function render(s,t){
   const [a,b]=refs[s.ref],f=+a+Math.round(t*(b-a-1))
   g.drawImage(await loadImg('frame/'+f+'/'+Number(s.caption)),0,0)
  }else if(['ref','original'].includes(s.mode)){
-  g.drawImage(await imageFor('@'+s.ref),0,0,1920,1080)
+  g.drawImage(await loadImg(await source('@'+s.ref,false,!s.caption)),0,0,1920,1080)
  }else if(s.mode!=='card'){
   let a=await panel(s.a,s)
   if(s.mode==='split'){
@@ -365,7 +366,8 @@ function settings(){
  $('grade').parentElement.hidden=ref
  if(ref){
   $('hint').textContent='原镜头 '+refs[s.ref][0]+' – '+refs[s.ref][1]+' 帧 · '+(s.mode==='original'&&native?'本地逐帧渲染':'参考静帧，可叠加演出')
-  if(s.mode==='original'&&native)control($('motion'),s,'caption','中文字幕',0,0,'checkbox')
+  control($('motion'),s,'caption','中文字幕',0,0,'checkbox')
+  $('motion').append(make('p','关闭后保留日文歌词和设计字。'))
  }else if(s.mode==='card')$('hint').textContent='可添加文字、砂字沙漏等效果。'
  else{
   let split=s.mode==='split'
