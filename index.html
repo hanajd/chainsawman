@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>朝与夜　/　静止系 MAD 工作台</title><link rel="stylesheet" href="studio/style.css">
+<header><b class="logo">朝<span>夜</span></b><h1>朝与夜</h1><small>静止系 MAD 工作台</small><div class="grow"></div><button id="help">使用说明</button><button id="open">打开工程</button><button id="save">保存工程</button><button id="export" class="primary">导出视频 ↗</button></header>
+<main>
+<aside id="library"><nav id="tabs"><button class="active">素材库</button><button>本地</button><button>原镜头</button></nav>
+<div class="pad"><button class="folder" id="pick">＋　选择本地文件夹</button><button id="single">导入图片</button><input id="search" type="search" placeholder="查找素材名称或编号"><p id="count"></p></div><div id="grid"></div></aside>
+<section id="center">
+<div class="bar"><b id="shot"></b><span id="kind"></span><i class="grow"></i><button id="png">保存当前帧</button><button id="full" title="全屏预览">⛶</button></div>
+<div id="stage"><canvas id="screen" width="1920" height="1080"></canvas></div>
+<div class="transport"><button id="prev" title="上一帧">◀︎Ⅰ</button><button id="play" class="primary" title="播放或暂停（空格）">▶</button><button id="next" title="下一帧">Ⅰ▶︎</button><output id="clock"></output><i class="grow"></i><span>1080p　24 fps</span></div>
+<input type="range" id="seek" min="0" value="0" aria-label="时间线位置">
+<div class="bar"><b>镜头序列</b><span id="length"></span><i class="grow"></i><button id="left" title="向左移动">←</button><button id="right" title="向右移动">→</button><button id="copy">复制</button><button id="remove">删除</button><button id="add">＋ 新镜头</button></div>
+<div id="track"></div><footer id="status" role="status">图片留在本机，工程文件可保存所用素材。</footer>
+</section>
+<aside id="inspector"><h2>镜头设置</h2><div class="controls">
+<label>构图与动画<select id="mode"></select></label>
+<div id="source"><div id="slots"></div><p id="hint"></p></div>
+<label>时长（帧）<input id="frames" type="number" min="1" max="1440"></label>
+<div id="motion"></div>
+<details open><summary>调色</summary><div id="swatches"></div>
+<div class="colors"><label>墨色<input type="color" id="ink"></label><label>纸色<input type="color" id="paper"></label><label>强调<input type="color" id="accent"></label></div>
+<div id="grade"></div></details>
+<details id="matte"><summary>抠图与修边</summary>
+<label>方式<select id="mask"><option value="none">保留原图</option><option value="auto">原图透明度 / 内置蒙版</option><option value="white">去除边缘白底</option><option value="black">去除边缘黑底</option></select></label><div id="edge"></div>
+<button id="brush">手工修蒙版</button> <button id="cutout">透明 PNG</button></details>
+<details open><summary>叠加效果</summary><div id="fx"></div><div class="pair"><select id="effect" aria-label="选择效果"></select><button id="plus">＋ 添加</button></div></details>
+</div></aside></main>
+<input hidden type="file" id="files" webkitdirectory multiple><input hidden type="file" id="images" multiple accept="image/png,image/jpeg,image/webp,image/avif,image/gif"><input hidden type="file" id="project" accept=".json">
+<dialog id="manual"><h2>朝与夜　/　开始创作</h2><p>点选下方镜头，选择右侧的素材位置，再点击左侧缩略图。换图后可调整焦点、动画、色调和蒙版。效果从上至下叠加，起止值为镜头内的百分比。</p>
+<p>「本地」读取你选择的图片和子目录，不上传文件。文件夹选择不可用时请点「导入图片」。保存工程会将用到的本地图片写进 JSON，分享工程前请检查内容。</p>
+<p>空格播放，左右键逐帧。导出为无声视频，优先使用 MP4，编码不可用时尝试 WebM。长序列建议分段导出。浏览器工作台的工程与 Python 命令行配方格式独立。</p>
+<p id="version"></p><p>仅使用有权使用的素材。<a href="https://github.com/hanajd/chainsawman" target="_blank" rel="noreferrer">查看代码和原图出处</a></p><form method="dialog"><button class="primary">知道了</button></form></dialog>
+<dialog id="painter"><h2>修整人物轮廓</h2><canvas id="paint"></canvas><div class="bar"><select id="pen"><option>擦除</option><option>恢复</option></select><input type="range" id="radius" min="2" max="90" value="22"><button id="resetMask">重置</button><button id="cancelPaint">取消</button><button id="apply" class="primary">应用</button></div></dialog>
+<dialog id="progress"><h2>导出视频</h2><p id="encoding"></p><progress id="meter"></progress><button id="abort">取消</button></dialog>
+<script src="studio/library.js"></script><script src="studio/demo.js"></script><script src="studio/video.js"></script><script src="studio/app.js"></script></html>
