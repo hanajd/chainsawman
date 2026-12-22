@@ -50,7 +50,7 @@ async function source(k,mask=false){
   else{
    if(offline)throw Error('请用 python studio.py 打开完整素材库，或访问在线版')
    let file=ref?'keyframes/reference.zip':'assets/'+panels[k].pack
-   if(!packs.has(file))packs.set(file,fetch(file).then(r=>{if(!r.ok)throw Error('无法载入 '+file);return r.arrayBuffer()}).then(unpack).catch(e=>{packs.delete(file);throw e}))
+   if(!packs.has(file))packs.set(file,fetch(file+'?v=2').then(r=>{if(!r.ok)throw Error('无法载入 '+file);return r.arrayBuffer()}).then(unpack).catch(e=>{packs.delete(file);throw e}))
    await packs.get(file)
   }
  }
@@ -324,12 +324,18 @@ $('plus').onclick=()=>{
  S().fx.push(f);settings();update();$('fx').lastChild.scrollIntoView({block:'nearest'})
 }
 const lazy=new IntersectionObserver(entries=>{for(let e of entries)if(e.isIntersecting){const im=e.target;lazy.unobserve(im);source(im.dataset.key).then(url=>im.src=url).catch(fail)}},{root:$('grid'),rootMargin:'90px'})
+// Keep cutaways available for editing without mixing them with character portraits.
+const cutaways=new Set('birds book cathead chains chair chicken clasp class clench dawn emptyroom eye field flock grasp hands lips moonlit noise palm rest ruins skyline wire'.split(' '))
+$('group').onchange=library
 function library(){
+ $('group').hidden=tab!==0||offline
+ const group=$('group').value
  lazy.disconnect();$('grid').replaceChildren();$('grid').classList.toggle('refs',tab===2)
  let q=$('search').value.toLowerCase(),all=tab===2?refs.map((v,i)=>'@'+i):tab===1?[...local.keys()]:offline?names:[...new Set([...names,...Object.keys(panels)])]
  for(let k of all){
+  if(tab===0&&!offline&&group!=='all'&&cutaways.has(k)!==(group==='scene'))continue
   let n=+k.slice(1),label=tab===2?time(+refs[n][0])+' '+refs[n][3]:tab===1?local.get(k).name:k
-  const detail=tab===2?'入帧 '+refs[n][0]:tab===1?label:panels[k].source
+  const detail=tab===2?'入帧 '+refs[n][0]:tab===1?label:[panels[k].caption,panels[k].source].filter(Boolean).join(' · ')
   if(!(label+' '+detail).toLowerCase().includes(q))continue
   const b=button('',()=>{
    let s=S()
@@ -340,7 +346,12 @@ function library(){
    }
    settings();update()
   })
-  b.title=detail;b.dataset.key=k;let im=make('img');im.alt='';im.dataset.key=k;b.append(im,document.createTextNode(label));$('grid').append(b);lazy.observe(im)
+  b.title=detail;b.dataset.key=k;let im=make('img');im.alt='';im.dataset.key=k
+  if(tab===0){
+   const [u,v]=panels[k].eye
+   im.style.objectPosition=(100*nearest(u))+'% '+(100*nearest(v))+'%'
+  }
+  b.append(im,document.createTextNode(label));$('grid').append(b);lazy.observe(im)
  }
  $('count').textContent=$('grid').childElementCount+' 项 · '+['点击换图','只在本机读取',native?'替换为原片段':'替换为参考静帧'][tab]
  $('grid').scrollTop=0;settings()

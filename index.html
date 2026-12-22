@@ -4,7 +4,7 @@
 <header><b class="logo">朝<span>夜</span></b><h1>朝与夜</h1><small>静止系 MAD 工作台</small><div class="grow"></div><button id="help">使用说明</button><button id="open">打开工程</button><button id="save">保存工程</button><button id="export" class="primary">导出视频 ↗</button></header>
 <main>
 <aside id="library"><nav id="tabs"><button class="active">素材库</button><button>本地</button><button>原镜头</button></nav>
-<div class="pad"><button class="folder" id="pick">＋　选择本地文件夹</button><button id="single">导入图片</button><input id="search" type="search" placeholder="查找素材名称或编号"><p id="count"></p></div><div id="grid"></div></aside>
+<div class="pad"><button class="folder" id="pick">＋　选择本地文件夹</button><button id="single">导入图片</button><input id="search" type="search" placeholder="查找素材名称或编号"><select id="group" aria-label="素材分类"><option value="lead">朝与夜 · 人物</option><option value="scene">场景与细节</option><option value="all">全部素材</option></select><p id="count"></p></div><div id="grid"></div></aside>
 <section id="center">
 <div class="bar"><b id="shot"></b><span id="kind"></span><i class="grow"></i><button id="png">保存当前帧</button><button id="full" title="全屏预览">⛶</button></div>
 <div id="stage"><canvas id="screen" width="1920" height="1080"></canvas></div>
@@ -33,4 +33,4 @@
 <p id="version"></p><p>仅使用有权使用的素材。<a href="https://github.com/hanajd/chainsawman" target="_blank" rel="noreferrer">查看代码和原图出处</a></p><form method="dialog"><button class="primary">知道了</button></form></dialog>
 <dialog id="painter"><h2>修整人物轮廓</h2><canvas id="paint"></canvas><div class="bar"><select id="pen"><option>擦除</option><option>恢复</option></select><input type="range" id="radius" min="2" max="90" value="22"><button id="resetMask">重置</button><button id="cancelPaint">取消</button><button id="apply" class="primary">应用</button></div></dialog>
 <dialog id="progress"><h2>导出视频</h2><p id="encoding"></p><progress id="meter"></progress><button id="abort">取消</button></dialog>
-<script src="studio/library.js"></script><script src="studio/demo.js"></script><script src="studio/video.js"></script><script src="studio/app.js"></script></html>
+<script src="studio/library.js?v=2"></script><script src="studio/demo.js"></script><script src="studio/video.js"></script><script src="studio/app.js?v=2"></script></html>
