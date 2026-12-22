@@ -105,6 +105,13 @@ function flood(p,w,h,dark,threshold){
 function strokeMask(g,s,w,h){
  g.save();g.lineCap='round';g.lineJoin='round'
  for(let line of s.strokes){
+  if(line.shape){
+   if(line.shape==='keep')g.clearRect(0,0,w,h)
+   g.globalCompositeOperation=line.shape==='hole'?'destination-out':'source-over'
+   g.fillStyle='#fff';g.beginPath()
+   line.p.forEach(([x,y],i)=>i?g.lineTo(x*w,y*h):g.moveTo(x*w,y*h))
+   g.closePath();g.fill('evenodd');continue
+  }
   g.globalCompositeOperation=line.undo?'source-over':'destination-out';g.strokeStyle='#fff';g.lineWidth=line.r*w*2
   g.beginPath();g.moveTo(line.p[0][0]*w,line.p[0][1]*h)
   for(let [x,y] of line.p)g.lineTo(x*w,y*h)
@@ -481,14 +488,57 @@ function download(blob,name){
 function savePng(el,name){el.toBlob(b=>{if(b)download(b,name+'.png');else setStatus('无法导出图片')})}
 $('png').onclick=async()=>{stop();try{savePng(await render(S(),where(pos)[1]),'MAD-'+pos)}catch(e){fail(e)}}
 $('cutout').onclick=async()=>{try{savePng(await panel(currentKey(S()),S(),rightSide(S())),'cutout')}catch(e){fail(e)}}
-let draft,penDown=false,paintJob=0
+let draft,penDown=false,paintJob=0,points=[]
+const polygon=()=>['keep','add','hole'].includes($('pen').value)
+function pathTools(){
+ const n=points.length,poly=polygon()
+ $('closePath').disabled=n<3
+ $('undoPaint').disabled=!n&&!draft.strokes.length
+ $('pen').disabled=n>0
+ $('radius').hidden=poly
+ $('apply').disabled=n>0&&n<3
+ $('paintHint').textContent=poly?
+  '已选 '+n+' 点 · 沿轮廓依次点选，至少 3 点。点起点或按回车闭合。'+
+  ({keep:'只保留内部会替换此前蒙版。',add:'补回区域可添加第二段轮廓。',hole:'挖空区域变为透明。'})[$('pen').value]:
+  '按住拖动画笔。需要逐点勾边时，请在上方选择轮廓工具。'
+}
+function finishPath(){
+ if(points.length<3)return
+ draft.strokes.push({shape:$('pen').value,r:0,p:points})
+ points=[];paint()
+}
+$('closePath').onclick=finishPath
+$('undoPaint').onclick=()=>{if(points.length)points.pop();else draft.strokes.pop();paint()}
+$('pen').onchange=()=>paint()
+$('painter').onkeydown=e=>{
+ if(e.key==='Enter'&&points.length&&e.target.tagName!=='BUTTON'){e.preventDefault();finishPath()}
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('undoPaint').click()}
+}
 async function paint(){
- let job=++paintJob
+ pathTools();let job=++paintJob
  const a=await panel(draft.a,draft),p=$('paint')
  if(job!==paintJob)return
- p.width=a.width;p.height=a.height;p.getContext('2d').drawImage(a,0,0)
+ p.width=a.width;p.height=a.height
+ const g=p.getContext('2d')
+ if(polygon()&&($('pen').value!=='hole')&&(points.length||$('pen').value==='add')){
+  const original=await imageFor(draft.a)
+  if(job!==paintJob)return
+  g.globalAlpha=.35;g.drawImage(original,0,0,p.width,p.height);g.globalAlpha=1
+ }
+ g.drawImage(a,0,0)
+ if(!points.length)return
+ const scale=p.width/Math.max(1,p.getBoundingClientRect().width)
+ g.beginPath()
+ points.forEach(([x,y],i)=>i?g.lineTo(x*p.width,y*p.height):g.moveTo(x*p.width,y*p.height))
+ g.lineWidth=4*scale;g.strokeStyle='#121728';g.stroke()
+ g.lineWidth=2*scale;g.strokeStyle='#43e4ff';g.stroke()
+ if(points.length>2){g.setLineDash([5*scale,4*scale]);g.closePath();g.stroke();g.setLineDash([]);g.fillStyle='#33ccff30';g.fill('evenodd')}
+ points.forEach(([x,y],i)=>{
+  g.beginPath();g.arc(x*p.width,y*p.height,(i?3:6)*scale,0,Math.PI*2)
+  g.fillStyle=i?'#fff':'#ef204d';g.fill();g.strokeStyle='#141725';g.lineWidth=scale;g.stroke()
+ })
 }
-$('brush').onclick=async()=>{stop();draft=structuredClone(S())
+$('brush').onclick=async()=>{stop();points=[];penDown=false;$('pen').value='erase';draft=structuredClone(S())
  if(rightSide(draft)){Object.assign(draft,matteFor(draft,true));draft.a=draft.b;draft.mode='panel'}
  try{await paint();$('painter').showModal()}catch(e){fail(e)}}
 function point(e){
@@ -496,13 +546,20 @@ function point(e){
  return [nearest((e.clientX-r.x)/r.width),nearest((e.clientY-r.y)/r.height)]
 }
 $('paint').onpointerdown=e=>{
- let el=$('paint');el.setPointerCapture(e.pointerId);penDown=true
+ let el=$('paint')
+ if(polygon()){
+  const [x,y]=point(e),r=el.getBoundingClientRect()
+  if(points.length>=3&&Math.hypot((x-points[0][0])*r.width,(y-points[0][1])*r.height)<10)return finishPath()
+  if(points.some(([u,v])=>Math.hypot((x-u)*r.width,(y-v)*r.height)<2))return
+  points.push([x,y]);paint();return
+ }
+ el.setPointerCapture(e.pointerId);penDown=true
  draft.strokes.push({undo:$('pen').selectedIndex===1,r:+$('radius').value/el.getBoundingClientRect().width,p:[point(e)]});paint()
 }
 $('paint').onpointermove=e=>{if(penDown){draft.strokes.at(-1).p.push(point(e));paint()}}
 $('paint').onlostpointercapture=()=>penDown=false
-$('resetMask').onclick=()=>{draft.strokes=[];paint()}
-$('apply').onclick=()=>{matteFor(S(),rightSide(S())).strokes=draft.strokes;$('painter').close();$('proof').value='check';settings();update()}
+$('resetMask').onclick=()=>{points=[];draft.strokes=[];paint()}
+$('apply').onclick=()=>{if(points.length)finishPath();matteFor(S(),rightSide(S())).strokes=draft.strokes;$('painter').close();$('proof').value='check';settings();update()}
 $('cancelPaint').onclick=()=>$('painter').close()
 $('help').onclick=()=>$('manual').showModal()
 function asData(file){return new Promise((ok,bad)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=bad;r.readAsDataURL(file)})}
@@ -553,7 +610,7 @@ $('project').onchange=async e=>{
    }
    for(const o of [s,matteFor(s,true)]){
     check(['auto','white','black','none'].includes(o.mask)&&Array.isArray(o.strokes)&&Number.isInteger(o.trim)&&o.trim>=0&&o.trim<=8&&Number.isFinite(o.threshold)&&Number.isFinite(o.feather)&&o.feather>=0&&o.feather<=8)
-    for(let l of o.strokes)check(Number.isFinite(l.r)&&Array.isArray(l.p)&&l.p.length&&l.p.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))
+    for(let l of o.strokes)check((!l.shape||['keep','hole','add'].includes(l.shape)&&l.p?.length>=3)&&Number.isFinite(l.r)&&Array.isArray(l.p)&&l.p.length&&l.p.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))
    }
    if(!native&&s.mode==='original')s.mode='ref'
    if(offline&&(['ref','original'].includes(s.mode)||[s.a,s.b].some(k=>!incoming.has(k)&&!names.includes(k))))throw Error('该工程需要在线版或本地服务的素材库')
